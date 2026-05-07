@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DMM — Debrid Media Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#05080f;
+  --s0:#080d18;
+  --s1:#0d1526;
+  --s2:#12203a;
+  --bdr:#1c2e4a;
+  --bdr2:#243a5e;
+  --acc:#e8a020;
+  --acc2:#c4820a;
+  --txt:#dde6f5;
+  --sub:#7a92b8;
+  --mut:#3d5478;
+  --ok:#22c55e;
+  --err:#ef4444;
+  --info:#38bdf8;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Syne',sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% -5%,rgba(232,160,32,.09) 0%,transparent 65%),
+    radial-gradient(ellipse 40% 30% at 90% 80%,rgba(56,189,248,.04) 0%,transparent 60%);
+}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bdr2);border-radius:3px}
+
+/* NAV */
+#nav{
+  position:sticky;top:0;z-index:200;
+  height:54px;display:flex;align-items:center;gap:4px;padding:0 20px;
+  background:rgba(5,8,15,.88);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--bdr);
+}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:3px;color:var(--acc);margin-right:14px;white-space:nowrap}
+.logo b{color:var(--txt);font-weight:400}
+.ntab{
+  padding:5px 13px;border-radius:7px;border:none;background:none;
+  color:var(--sub);cursor:pointer;font:600 12px 'Syne',sans-serif;
+  transition:all .15s;white-space:nowrap;letter-spacing:.5px;
+}
+.ntab:hover{color:var(--txt);background:rgba(255,255,255,.04)}
+.ntab.on{color:var(--acc);background:rgba(232,160,32,.1)}
+#nav-spacer{flex:1}
+#user-pill{
+  display:flex;align-items:center;gap:8px;
+  background:var(--s1);border:1px solid var(--bdr);border-radius:20px;
+  padding:4px 12px 4px 4px;font-size:12px;
+}
+.uav{
+  width:26px;height:26px;border-radius:50%;
+  background:linear-gradient(135deg,var(--acc),var(--acc2));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:12px;color:#000;
+}
+#disconnect-btn{background:none;border:none;color:var(--mut);cursor:pointer;font-size:11px;margin-left:6px;transition:color .15s}
+#disconnect-btn:hover{color:var(--err)}
+
+/* PAGES */
+.page{display:none;padding:28px 20px;max-width:1380px;margin:0 auto;position:relative;z-index:1}
+.page.show{display:block}
+.ptitle{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:2.5px;color:var(--txt);margin-bottom:22px}
+.ptitle span{color:var(--acc)}
+
+/* AUTH */
+#auth-screen{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:calc(100vh - 54px);padding:40px 20px;position:relative;z-index:1;
+}
+.auth-card{
+  background:var(--s1);border:1px solid var(--bdr);border-radius:18px;
+  padding:44px 40px;max-width:480px;width:100%;text-align:center;
+  box-shadow:0 24px 80px rgba(0,0,0,.5);
+}
+.auth-icon{font-size:52px;margin-bottom:18px;display:block}
+.auth-title{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:3px;color:var(--acc);margin-bottom:6px}
+.auth-sub{color:var(--sub);font-size:13px;line-height:1.65;margin-bottom:28px}
+.auth-sub a{color:var(--acc);text-decoration:none}
+.auth-sub a:hover{text-decoration:underline}
+#step-start,#step-code,#step-manual{width:100%}
+#step-code,#step-manual{display:none}
+.code-box{
+  background:var(--s2);border:2px solid var(--bdr2);border-radius:12px;
+  padding:24px;margin:18px 0;
+}
+.code-lbl{font-size:11px;color:var(--sub);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.device-code{font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:8px;color:var(--acc)}
+.code-url{font-size:13px;color:var(--sub);margin-top:6px}
+.code-url a{color:var(--info);text-decoration:none}
+.code-url a:hover{text-decoration:underline}
+.poll-row{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:14px;color:var(--sub);font-size:13px}
+.spinner-sm{
+  width:16px;height:16px;border-radius:50%;
+  border:2px solid var(--bdr2);border-top-color:var(--acc);
+  animation:spin .7s linear infinite;display:inline-block;flex-shrink:0;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.divider{display:flex;align-items:center;gap:10px;margin:22px 0;color:var(--mut);font-size:11px}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--bdr)}
+
+/* INPUTS + BUTTONS */
+.inp{
+  width:100%;padding:11px 14px;
+  background:rgba(255,255,255,.04);border:1px solid var(--bdr);border-radius:8px;
+  color:var(--txt);font:14px 'Syne',sans-serif;outline:none;transition:border-color .15s;
+}
+.inp:focus{border-color:var(--acc)}
+.inp::placeholder{color:var(--mut)}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:11px 20px;border-radius:8px;border:none;cursor:pointer;
+  font:700 13px 'Syne',sans-serif;letter-spacing:.5px;transition:all .15s;white-space:nowrap;
+}
+.btn-pri{background:var(--acc);color:#000}
+.btn-pri:hover{background:#d49020}
+.btn-pri:disabled{opacity:.45;cursor:not-allowed}
+.btn-ghost{background:rgba(255,255,255,.05);color:var(--txt);border:1px solid var(--bdr)}
+.btn-ghost:hover{background:rgba(255,255,255,.09)}
+.btn-danger{background:rgba(239,68,68,.12);color:#f87171;border:1px solid rgba(239,68,68,.25)}
+.btn-danger:hover{background:rgba(239,68,68,.22)}
+.btn-sm{padding:7px 13px;font-size:12px}
+.btn-xs{padding:4px 10px;font-size:11px;border-radius:6px}
+.btn-full{width:100%;justify-content:center}
+
+/* STATS */
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.stat{background:var(--s1);border:1px solid var(--bdr);border-radius:10px;padding:14px 18px;flex:1;min-width:130px}
+.stat-v{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--acc);letter-spacing:1px}
+.stat-l{font-size:11px;color:var(--mut);margin-top:2px;letter-spacing:.5px}
+
+/* TOOLBAR */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.toolbar .inp{max-width:260px}
+.sgrp{display:flex;gap:5px}
+.sbtn{
+  padding:6px 12px;border-radius:6px;border:1px solid var(--bdr);background:none;
+  color:var(--sub);cursor:pointer;font:600 11px 'Syne',sans-serif;letter-spacing:.3px;transition:all .15s;
+}
+.sbtn.on{color:var(--acc);border-color:var(--acc);background:rgba(232,160,32,.08)}
+.sbtn:hover:not(.on){color:var(--txt)}
+
+/* TORRENT LIST */
+.tlist{display:flex;flex-direction:column;gap:7px}
+.titem{
+  background:var(--s1);border:1px solid var(--bdr);border-radius:9px;
+  padding:13px 15px;display:flex;align-items:center;gap:13px;
+  transition:border-color .15s,background .15s;cursor:pointer;
+}
+.titem:hover{border-color:var(--bdr2)}
+.titem.sel{border-color:var(--acc);background:rgba(232,160,32,.04)}
+.tdot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.tname{flex:1;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tmeta{display:flex;gap:14px;flex-shrink:0;font-size:11px;color:var(--sub)}
+.tact{display:flex;gap:6px;flex-shrink:0}
+.qtag{font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;flex-shrink:0;border:1px solid currentColor;background:rgba(0,0,0,.3)}
+.prog{height:3px;background:var(--bdr);border-radius:2px;overflow:hidden;margin-top:4px}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--acc),#f59e0b);border-radius:2px;transition:width .3s}
+
+/* MEDIA GRID */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}
+.mcard{background:var(--s1);border:1px solid var(--bdr);border-radius:10px;overflow:hidden;cursor:pointer;transition:all .2s;position:relative}
+.mcard:hover{border-color:var(--acc);transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.mcard img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;background:#0a1020}
+.mpph{width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,var(--s1),var(--s2));display:flex;align-items:center;justify-content:center;font-size:38px}
+.mbody{padding:9px}
+.mttl{font-size:12px;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mmeta{font-size:11px;color:var(--sub);margin-top:3px}
+.mrating{position:absolute;top:7px;right:7px;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;background:rgba(0,0,0,.75);color:#fbbf24}
+
+/* GENRE TABS */
+.gtabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}
+.gtab{padding:6px 14px;border-radius:6px;border:1px solid var(--bdr);background:none;color:var(--sub);cursor:pointer;font:600 12px 'Syne',sans-serif;transition:all .15s}
+.gtab.on{color:var(--acc);border-color:var(--acc);background:rgba(232,160,32,.08)}
+.gtab:hover:not(.on){color:var(--txt)}
+
+/* SEARCH BAR */
+.sbar{display:flex;gap:10px;margin-bottom:26px}
+.sbar .inp{font-size:15px;padding:13px 16px}
+
+/* MODAL */
+#modal-bg{
+  display:none;position:fixed;inset:0;z-index:500;
+  background:rgba(3,5,10,.88);backdrop-filter:blur(8px);
+  overflow-y:auto;padding:36px 16px;
+}
+#modal-bg.show{display:flex;align-items:flex-start;justify-content:center}
+#modal{
+  background:var(--s0);border:1px solid var(--bdr);border-radius:16px;
+  overflow:hidden;width:100%;max-width:840px;
+  animation:mup .22s ease;
+}
+@keyframes mup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#modal-bd{position:relative;height:240px;overflow:hidden}
+#modal-bd img{width:100%;height:100%;object-fit:cover;opacity:.3;display:block}
+#modal-bd-ph{width:100%;height:100%;background:linear-gradient(135deg,#060e1c,#112040)}
+.mbd-g{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 25%,var(--s0) 100%)}
+#modal-close{
+  position:absolute;top:12px;right:12px;
+  background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.1);
+  color:var(--txt);border-radius:7px;padding:5px 11px;cursor:pointer;
+  font:600 12px 'Syne',sans-serif;transition:all .15s;
+}
+#modal-close:hover{background:rgba(0,0,0,.9)}
+#modal-hd{display:flex;gap:18px;padding:0 26px 18px;margin-top:-70px;position:relative}
+#modal-poster{width:110px;height:165px;border-radius:9px;object-fit:cover;flex-shrink:0;border:2px solid var(--bdr);box-shadow:0 8px 30px rgba(0,0,0,.6);display:none}
+#modal-poster-ph{width:110px;height:165px;border-radius:9px;flex-shrink:0;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:38px}
+#modal-info{padding-top:78px;flex:1;min-width:0}
+#modal-title{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1.5px;line-height:1.1}
+#modal-tagline{font-size:12px;color:var(--sub);font-style:italic;margin-top:3px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.chip{font-size:11px;padding:3px 9px;border-radius:20px;border:1px solid var(--bdr);color:var(--sub)}
+.chip-a{border-color:var(--acc);color:var(--acc);background:rgba(232,160,32,.07)}
+#modal-body{padding:0 26px 26px}
+#modal-overview{font-size:13px;color:var(--sub);line-height:1.7;margin-bottom:22px;max-height:72px;overflow:hidden}
+.slabel{font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:2.5px;color:var(--acc);margin-bottom:11px;margin-top:20px}
+.tresults{display:flex;flex-direction:column;gap:7px}
+.tritem{background:rgba(255,255,255,.025);border:1px solid var(--bdr);border-radius:8px;padding:11px 13px;display:flex;align-items:center;gap:11px;transition:border-color .15s}
+.tritem:hover{border-color:var(--bdr2)}
+.trname{flex:1;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trmeta{display:flex;gap:11px;font-size:11px;color:var(--sub);flex-shrink:0;align-items:center}
+.ibadge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:5px;background:rgba(34,197,94,.12);color:#4ade80;border:1px solid rgba(34,197,94,.28)}
+.mag-row{display:flex;gap:9px;margin-top:6px}
+
+/* TOAST */
+#toasts{position:fixed;bottom:22px;right:22px;z-index:999;display:flex;flex-direction:column;gap:9px;pointer-events:none}
+.toast{padding:11px 17px;border-radius:9px;font-size:13px;font-weight:600;backdrop-filter:blur(12px);max-width:330px;animation:tin .2s ease}
+@keyframes tin{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.t-ok{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.28);color:#4ade80}
+.t-err{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.28);color:#f87171}
+.t-info{background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.28);color:#7dd3fc}
+
+.spinner{width:30px;height:30px;border-radius:50%;border:3px solid var(--bdr);border-top-color:var(--acc);animation:spin .7s linear infinite;margin:44px auto}
+.empty{text-align:center;padding:52px 20px;color:var(--sub)}
+.empty-i{font-size:40px;margin-bottom:10px;opacity:.45}
+
+@media(max-width:600px){
+  #nav{padding:0 10px;gap:2px}
+  .logo{font-size:17px}
+  .ntab{padding:4px 9px;font-size:11px}
+  .page{padding:16px 12px}
+  .mgrid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+  .tmeta{display:none}
+  #modal-hd{padding:0 14px 14px}
+  #modal-body{padding:0 14px 18px}
+  .auth-card{padding:28px 20px}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <span class="logo">DMM<b>+</b></span>
+  <button class="ntab on" data-tab="library">Library</button>
+  <button class="ntab" data-tab="search">Search</button>
+  <button class="ntab" data-tab="movies">Movies</button>
+  <button class="ntab" data-tab="shows">TV Shows</button>
+  <span id="nav-spacer"></span>
+  <div id="user-pill" style="display:none">
+    <div class="uav" id="user-av">?</div>
+    <span id="user-name">—</span>
+    <button id="disconnect-btn">✕</button>
+  </div>
+</nav>
+
+<!-- AUTH -->
+<div id="auth-screen">
+  <div class="auth-card">
+    <span class="auth-icon">📡</span>
+    <div class="auth-title">Connect Real-Debrid</div>
+    <p class="auth-sub">
+      Authorize via Real-Debrid's secure device flow.<br>
+      Your browser will open the RD page automatically — just enter the code shown.
+    </p>
+    <div id="step-start">
+      <button class="btn btn-pri btn-full" id="auth-start-btn">⚡ Connect with Real-Debrid</button>
+      <div class="divider">or</div>
+      <button class="btn btn-ghost btn-full btn-sm" id="show-manual-btn">Enter API Key Manually</button>
+    </div>
+    <div id="step-code">
+      <div class="code-box">
+        <div class="code-lbl">Your verification code</div>
+        <div class="device-code" id="device-code-text">——</div>
+        <div class="code-url">Visit <a id="verify-link" href="https://real-debrid.com/device" target="_blank">real-debrid.com/device</a> and enter this code</div>
+      </div>
+      <div class="poll-row">
+        <div class="spinner-sm"></div>
+        <span id="poll-status">Waiting for authorization…</span>
+      </div>
+      <div style="margin-top:14px">
+        <button class="btn btn-ghost btn-full btn-sm" id="cancel-auth-btn">Cancel</button>
+      </div>
+    </div>
+    <div id="step-manual">
+      <div style="display:flex;flex-direction:column;gap:11px">
+        <input class="inp" id="manual-key-inp" type="password" placeholder="Paste Real-Debrid API key…">
+        <button class="btn btn-pri btn-full" id="manual-connect-btn">Connect</button>
+        <button class="btn btn-ghost btn-full btn-sm" id="back-btn">← Back</button>
+      </div>
+    </div>
+    <p style="margin-top:18px;font-size:11px;color:var(--mut)">Credentials stored locally only — never sent to any third party.</p>
+  </div>
+</div>
+
+<!-- PAGES -->
+<div class="page" id="pg-library">
+  <div class="ptitle">My <span>Library</span></div>
+  <div class="stats" id="lib-stats"></div>
+  <div class="toolbar">
+    <input class="inp" id="lib-filter" placeholder="Filter by name…">
+    <div class="sgrp" id="lib-sort">
+      <button class="sbtn on" data-sort="added">Added</button>
+      <button class="sbtn" data-sort="name">Name</button>
+      <button class="sbtn" data-sort="size">Size</button>
+      <button class="sbtn" data-sort="status">Status</button>
+    </div>
+    <button class="btn btn-danger btn-sm" id="del-sel-btn" style="display:none">🗑 Delete Selected</button>
+    <button class="btn btn-ghost btn-sm" id="lib-refresh">↻ Refresh</button>
+    <div style="display:flex;gap:6px;margin-left:auto">
+      <button class="btn btn-ghost btn-sm" id="lib-prev">← Prev</button>
+      <button class="btn btn-ghost btn-sm" id="lib-next">Next →</button>
+    </div>
+  </div>
+  <div id="lib-content"><div class="spinner"></div></div>
+</div>
+
+<div class="page" id="pg-search">
+  <div class="ptitle">Search <span>Content</span></div>
+  <div class="sbar">
+    <input class="inp" id="search-inp" placeholder="Search movies &amp; TV shows…">
+    <button class="btn btn-pri" id="search-btn">Search</button>
+  </div>
+  <div id="search-content"><div class="empty"><div class="empty-i">🎬</div><div>Search for any movie or TV show.</div></div></div>
+</div>
+
+<div class="page" id="pg-movies">
+  <div class="ptitle">Browse <span>Movies</span></div>
+  <div class="gtabs" id="movie-gtabs"></div>
+  <div id="movies-content"><div class="spinner"></div></div>
+</div>
+
+<div class="page" id="pg-shows">
+  <div class="ptitle">Browse <span>TV Shows</span></div>
+  <div class="gtabs" id="show-gtabs"></div>
+  <div id="shows-content"><div class="spinner"></div></div>
+</div>
+
+<!-- MODAL -->
+<div id="modal-bg">
+  <div id="modal">
+    <div id="modal-bd">
+      <div id="modal-bd-ph"></div>
+      <div class="mbd-g"></div>
+      <button id="modal-close">✕ Close</button>
+    </div>
+    <div id="modal-hd">
+      <div id="modal-poster-ph">🎬</div>
+      <img id="modal-poster" alt="">
+      <div id="modal-info">
+        <div id="modal-title">—</div>
+        <div id="modal-tagline"></div>
+        <div class="chips" id="modal-chips"></div>
+      </div>
+    </div>
+    <div id="modal-body">
+      <div id="modal-overview"></div>
+      <div class="slabel">AVAILABLE TORRENTS</div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:11px">
+        <span style="font-size:11px;color:var(--sub)">Sort:</span>
+        <div class="sgrp" id="tr-sort">
+          <button class="sbtn on" data-sort="size">Size</button>
+          <button class="sbtn" data-sort="name">Name</button>
+          <button class="sbtn" data-sort="seeders">Seeders</button>
+        </div>
+        <span id="tr-count" style="margin-left:auto;font-size:11px;color:var(--sub)"></span>
+      </div>
+      <div id="tr-list"></div>
+      <div id="tr-more-wrap" style="display:none;margin-top:10px">
+        <button class="btn btn-ghost btn-full btn-sm" id="tr-more-btn">Show all torrents</button>
+      </div>
+      <div class="slabel" style="margin-top:22px">ADD BY MAGNET / HASH</div>
+      <div class="mag-row">
+        <input class="inp" id="mag-inp" placeholder="Paste magnet link or info hash…">
+        <button class="btn btn-pri" id="mag-add-btn">Add</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script>
+/* ===================================================================
+   DEBRID MEDIA MANAGER — Full HTML Edition
+   =================================================================== */
+
+const RD      = 'https://api.real-debrid.com/rest/1.0';
+const RD_OAUTH= 'https://api.real-debrid.com/oauth/v2';
+const OC_ID   = 'X245A4XAIBGVM'; // RD open-source client ID (public)
+
+// ── STATE ────────────────────────────────────────────────────────────
+const S = {
+  at: ls('dmm_at') || '',          // access token
+  rt: ls('dmm_rt') || '',          // refresh token
+  cid: ls('dmm_cid') || '',        // client id
+  cs: ls('dmm_cs') || '',          // client secret
+  user: null,
+  torrents: [],
+  libPage: 1, libSort: 'added', libFilter: '', libSel: new Set(),
+  trTorrents: [], trSort: 'size', trAll: false, iCache: {},
+  pollTimer: null,
+};
+
+function ls(k){ return localStorage.getItem(k) }
+function lss(k,v){ localStorage.setItem(k,v) }
+function lsr(...ks){ ks.forEach(k=>localStorage.removeItem(k)) }
+function saveAuth(){ lss('dmm_at',S.at); lss('dmm_rt',S.rt); lss('dmm_cid',S.cid); lss('dmm_cs',S.cs) }
+function clearAuth(){ S.at=S.rt=S.cid=S.cs=''; S.user=null; lsr('dmm_at','dmm_rt','dmm_cid','dmm_cs') }
+
+// ── RD API ────────────────────────────────────────────────────────────
+async function rdReq(path, opts={}){
+  const r = await fetch(RD+path,{...opts, headers:{Authorization:'Bearer '+S.at,...(opts.headers||{})}});
+  if(r.status===401){
+    if(await refreshToken()) return rdReq(path,opts);
+    throw new Error('Session expired — reconnect.');
+  }
+  if(!r.ok){
+    let m=r.statusText;
+    try{const j=await r.clone().json();m=j.error||m}catch{}
+    throw new Error('RD '+r.status+': '+m);
+  }
+  if(r.status===204) return {};
+  const ct=r.headers.get('content-type')||'';
+  return ct.includes('json')?r.json():r.text();
+}
+const rGet = p => rdReq(p);
+const rPost = (p,b) => rdReq(p,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(b).toString()});
+const rDel  = p => rdReq(p,{method:'DELETE'});
+
+async function refreshToken(){
+  if(!S.rt||!S.cid) return false;
+  try{
+    const r=await fetch(RD_OAUTH+'/token',{
+      method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body:new URLSearchParams({client_id:S.cid,client_secret:S.cs,code:S.rt,grant_type:'http://oauth.net/grant_type/device/1.0'}).toString()
+    });
+    if(!r.ok) return false;
+    const d=await r.json();
+    S.at=d.access_token;
+    if(d.refresh_token) S.rt=d.refresh_token;
+    saveAuth(); return true;
+  }catch{return false}
+}
+
+// ── DEVICE AUTH FLOW ─────────────────────────────────────────────────
+async function startDeviceAuth(){
+  setStep('code');
+  try{
+    const res = await fetch(`${RD_OAUTH}/device/code?client_id=${OC_ID}&new_credentials=yes`);
+    if(!res.ok) throw new Error('Failed to start auth.');
+    const d = await res.json();
+
+    const code = d.user_code;
+    const verifyUrl = d.verification_url || 'https://real-debrid.com/device';
+    const interval  = (d.interval||5)*1000;
+    const expires   = d.expires_in||300;
+    const devCode   = d.device_code;
+
+    document.getElementById('device-code-text').textContent = code;
+    const vl = document.getElementById('verify-link');
+    vl.href = verifyUrl;
+    vl.textContent = verifyUrl;
+
+    // Auto-open verification page
+    window.open(verifyUrl, '_blank');
+
+    let polls = 0;
+    const maxPolls = Math.ceil(expires*1000/interval);
+
+    S.pollTimer = setInterval(async()=>{
+      polls++;
+      const remaining = Math.max(0, expires - Math.round(polls*interval/1000));
+      document.getElementById('poll-status').textContent = `Waiting for authorization… (${remaining}s)`;
+      if(polls>maxPolls){ clearInterval(S.pollTimer); setStep('start'); toast('Authorization timed out.','err'); return; }
+
+      try{
+        const cr = await fetch(`${RD_OAUTH}/device/credentials?client_id=${OC_ID}&code=${devCode}`);
+        if(!cr.ok) return; // still pending
+        const creds = await cr.json();
+        if(!creds.client_id) return;
+        clearInterval(S.pollTimer);
+
+        S.cid = creds.client_id;
+        S.cs  = creds.client_secret;
+
+        const tr = await fetch(RD_OAUTH+'/token',{
+          method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+          body:new URLSearchParams({client_id:S.cid,client_secret:S.cs,code:devCode,grant_type:'http://oauth.net/grant_type/device/1.0'}).toString()
+        });
+        const td = await tr.json();
+        S.at = td.access_token;
+        S.rt = td.refresh_token || devCode;
+        saveAuth();
+        await finishAuth();
+      }catch{}
+    }, interval);
+
+  }catch(e){
+    setStep('start');
+    toast('Auth error: '+e.message,'err');
+  }
+}
+
+async function finishAuth(){
+  try{
+    const user = await rGet('/user');
+    S.user = user;
+    showApp(user);
+    toast('✅ Connected as '+user.username,'ok');
+    loadLibrary();
+  }catch(e){
+    clearAuth(); setStep('start');
+    toast('Verification failed: '+e.message,'err');
+  }
+}
+
+async function connectManualKey(key){
+  S.at=key; S.rt=S.cid=S.cs='';
+  try{
+    const user = await rGet('/user');
+    S.user = user;
+    lss('dmm_at',key);
+    showApp(user);
+    toast('✅ Connected as '+user.username,'ok');
+    loadLibrary();
+  }catch(e){
+    S.at='';
+    toast('Invalid API key: '+e.message,'err');
+  }
+}
+
+function setStep(s){
+  ['start','code','manual'].forEach(k=>{
+    document.getElementById('step-'+k).style.display = k===s?'block':'none';
+  });
+}
+
+// ── SHOW / HIDE APP ──────────────────────────────────────────────────
+function showApp(user){
+  document.getElementById('auth-screen').style.display='none';
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+  document.getElementById('pg-library').classList.add('show');
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.toggle('on',t.dataset.tab==='library'));
+  const pill = document.getElementById('user-pill');
+  pill.style.display='flex';
+  document.getElementById('user-av').textContent=(user.username||'?')[0].toUpperCase();
+  document.getElementById('user-name').textContent=user.username;
+}
+
+function logout(){
+  clearInterval(S.pollTimer);
+  clearAuth();
+  document.getElementById('auth-screen').style.display='flex';
+  document.getElementById('user-pill').style.display='none';
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+  setStep('start');
+  toast('Disconnected.','info');
+}
+
+// ── LIBRARY ──────────────────────────────────────────────────────────
+async function loadLibrary(){
+  document.getElementById('lib-content').innerHTML='<div class="spinner"></div>';
+  try{
+    const data = await rGet('/torrents?limit=100&page='+S.libPage);
+    S.torrents = data||[];
+    renderLib();
+  }catch(e){
+    document.getElementById('lib-content').innerHTML=`<div class="empty"><div class="empty-i">⚠️</div><div>${esc(e.message)}</div></div>`;
+  }
+}
+
+function renderLib(){
+  const f = S.libFilter.toLowerCase();
+  let list = S.torrents.filter(t=>!f||(t.filename||'').toLowerCase().includes(f));
+  list.sort((a,b)=>{
+    if(S.libSort==='name') return (a.filename||'').localeCompare(b.filename||'');
+    if(S.libSort==='size') return (b.bytes||0)-(a.bytes||0);
+    if(S.libSort==='status') return (a.status||'').localeCompare(b.status||'');
+    return new Date(b.added)-new Date(a.added);
+  });
+
+  const total=S.torrents.length, done=S.torrents.filter(t=>t.status==='downloaded').length,
+        dl=S.torrents.filter(t=>t.status==='downloading').length,
+        sz=S.torrents.reduce((s,t)=>s+(t.bytes||0),0);
+  document.getElementById('lib-stats').innerHTML=[
+    statHtml(total,'Total Torrents'),statHtml(done,'Downloaded'),
+    statHtml(dl,'Downloading'),statHtml(fmtSz(sz),'Total Size')
+  ].join('');
+
+  const dsBtn = document.getElementById('del-sel-btn');
+  dsBtn.style.display = S.libSel.size?'inline-flex':'none';
+  dsBtn.textContent = '🗑 Delete '+S.libSel.size+' selected';
+
+  if(!list.length){
+    document.getElementById('lib-content').innerHTML=`<div class="empty"><div class="empty-i">📭</div><div>No torrents${f?' matching filter':''}.</div></div>`;
+    return;
+  }
+
+  document.getElementById('lib-content').innerHTML='<div class="tlist">'+list.map(t=>{
+    const qb=qBadge(t.filename||''), sel=S.libSel.has(t.id), p=t.progress||0;
+    return `<div class="titem${sel?' sel':''}" data-id="${t.id}" onclick="toggleSel('${t.id}')">
+      <div class="tdot" style="background:${sColor(t.status)}" title="${t.status||''}"></div>
+      <div style="flex:1;min-width:0">
+        <div class="tname">${esc(t.filename||t.id)}</div>
+        ${t.status==='downloading'?`<div class="prog"><div class="prog-fill" style="width:${p}%"></div></div><span style="font-size:10px;color:var(--sub)">${p.toFixed(0)}%</span>`:''}
+      </div>
+      ${qb?`<span class="qtag" style="color:${qb.c}">${qb.l}</span>`:''}
+      <div class="tmeta">
+        <span>${fmtSz(t.bytes)}</span>
+        <span style="color:${sColor(t.status)};text-transform:capitalize">${t.status||'—'}</span>
+        <span>${fmtDt(t.added)}</span>
+      </div>
+      <div class="tact" onclick="event.stopPropagation()">
+        <button class="btn btn-danger btn-xs" onclick="delTorrent('${t.id}')">🗑</button>
+      </div>
+    </div>`;
+  }).join('')+'</div>';
+}
+
+function toggleSel(id){ S.libSel.has(id)?S.libSel.delete(id):S.libSel.add(id); renderLib(); }
+
+async function delTorrent(id){
+  try{ await rDel('/torrents/delete/'+id); S.torrents=S.torrents.filter(t=>t.id!==id); S.libSel.delete(id); renderLib(); toast('Deleted.','ok'); }
+  catch(e){ toast('Delete failed: '+e.message,'err'); }
+}
+
+async function deleteSel(){
+  for(const id of S.libSel) await delTorrent(id);
+  S.libSel.clear();
+}
+
+// ── SEARCH ────────────────────────────────────────────────────────────
+async function doSearch(q){
+  if(!q.trim()) return;
+  document.getElementById('search-content').innerHTML='<div class="spinner"></div>';
+  try{
+    const [mr,sr]=await Promise.all([
+      fetch('https://v3-cinemeta.strem.io/catalog/movie/top/search='+encodeURIComponent(q)+'.json').then(r=>r.json()),
+      fetch('https://v3-cinemeta.strem.io/catalog/series/top/search='+encodeURIComponent(q)+'.json').then(r=>r.json()),
+    ]);
+    const results=[...(mr.metas||[]).slice(0,30),...(sr.metas||[]).slice(0,20)];
+    document.getElementById('search-content').innerHTML = results.length
+      ? gridHtml(results)
+      : `<div class="empty"><div class="empty-i">🔍</div><div>No results for "${esc(q)}"</div></div>`;
+  }catch(e){
+    document.getElementById('search-content').innerHTML=`<div class="empty"><div class="empty-i">⚠️</div><div>${esc(e.message)}</div></div>`;
+  }
+}
+
+// ── BROWSE ────────────────────────────────────────────────────────────
+const GENRES=[
+  {id:'top',l:'Trending'},{id:'action',l:'Action'},{id:'comedy',l:'Comedy'},
+  {id:'drama',l:'Drama'},{id:'horror',l:'Horror'},{id:'sci-fi',l:'Sci-Fi'},
+  {id:'thriller',l:'Thriller'},{id:'animation',l:'Animation'},{id:'documentary',l:'Documentary'},
+];
+const curGenre={movie:'top',tv:'top'};
+
+function initBrowseTabs(type){
+  const el=document.getElementById(type==='movie'?'movie-gtabs':'show-gtabs');
+  el.innerHTML=GENRES.map(g=>`<button class="gtab${curGenre[type]===g.id?' on':''}" data-g="${g.id}" data-t="${type}">${g.l}</button>`).join('');
+}
+
+async function loadBrowse(type,genre){
+  curGenre[type]=genre;
+  const cid=type==='movie'?'movies-content':'shows-content';
+  document.getElementById(cid).innerHTML='<div class="spinner"></div>';
+  document.querySelectorAll(`[data-t="${type}"]`).forEach(b=>b.classList.toggle('on',b.dataset.g===genre));
+  const ct=type==='movie'?'movie':'series';
+  const url=genre==='top'
+    ?`https://v3-cinemeta.strem.io/catalog/${ct}/top.json`
+    :`https://v3-cinemeta.strem.io/catalog/${ct}/top/genre=${genre}.json`;
+  try{
+    const d=await fetch(url).then(r=>r.json());
+    const items=(d.metas||[]).slice(0,60);
+    document.getElementById(cid).innerHTML=items.length?gridHtml(items):'<div class="empty"><div class="empty-i">📭</div><div>No content found.</div></div>';
+  }catch(e){
+    document.getElementById(cid).innerHTML=`<div class="empty"><div class="empty-i">⚠️</div><div>${esc(e.message)}</div></div>`;
+  }
+}
+
+// ── GRID ─────────────────────────────────────────────────────────────
+function gridHtml(items){
+  return '<div class="mgrid">'+items.map(m=>{
+    const yr=m.year||(m.releaseInfo||'').slice(0,4);
+    // encode item as base64 to safely embed in onclick
+    const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(m))));
+    return `<div class="mcard" onclick="openModal('${encoded}')">
+      ${m.poster?`<img src="${esc(m.poster)}" alt="${esc(m.name)}" loading="lazy">`:'<div class="mpph">🎬</div>'}
+      ${m.imdbRating?`<div class="mrating">⭐ ${m.imdbRating}</div>`:''}
+      <div class="mbody">
+        <div class="mttl">${esc(m.name)}</div>
+        <div class="mmeta">${yr||''}${m.type==='series'?' · TV':''}</div>
+      </div>
+    </div>`;
+  }).join('')+'</div>';
+}
+
+// ── MODAL ─────────────────────────────────────────────────────────────
+async function openModal(encoded){
+  const item = JSON.parse(decodeURIComponent(escape(atob(encoded))));
+  S.trTorrents=[]; S.trAll=false; S.iCache={};
+
+  const imdbId = item.imdb_id||item.id||'';
+
+  // Backdrop
+  const bd=document.getElementById('modal-bd');
+  const existImg=bd.querySelector('img');
+  if(existImg) existImg.remove();
+  document.getElementById('modal-bd-ph').style.display='block';
+  if(item.background){
+    const img=document.createElement('img');
+    img.src=item.background; img.alt='';
+    bd.insertBefore(img,bd.firstChild);
+    document.getElementById('modal-bd-ph').style.display='none';
+  }
+
+  // Poster
+  const pp=document.getElementById('modal-poster-ph'), pi=document.getElementById('modal-poster');
+  if(item.poster){ pi.src=item.poster; pi.style.display='block'; pp.style.display='none'; }
+  else { pi.style.display='none'; pp.style.display='flex'; }
+
+  document.getElementById('modal-title').textContent=item.name||'—';
+  document.getElementById('modal-tagline').textContent='';
+  document.getElementById('modal-overview').textContent=item.description||'';
+
+  const chips=[];
+  if(item.year) chips.push(`<span class="chip">${item.year}</span>`);
+  if(item.imdbRating) chips.push(`<span class="chip chip-a">⭐ ${item.imdbRating}</span>`);
+  if(item.runtime) chips.push(`<span class="chip">${esc(item.runtime)}</span>`);
+  (item.genres||[]).slice(0,3).forEach(g=>chips.push(`<span class="chip">${esc(g)}</span>`));
+  if(imdbId) chips.push(`<a class="chip" style="color:#f5c518;text-decoration:none" href="https://www.imdb.com/title/${imdbId}" target="_blank" onclick="event.stopPropagation()">IMDb ↗</a>`);
+  document.getElementById('modal-chips').innerHTML=chips.join('');
+
+  document.getElementById('tr-list').innerHTML='<div class="spinner"></div>';
+  document.getElementById('tr-count').textContent='';
+  document.getElementById('tr-more-wrap').style.display='none';
+  document.getElementById('mag-inp').value='';
+
+  document.getElementById('modal-bg').classList.add('show');
+  document.body.style.overflow='hidden';
+
+  // Enrich metadata
+  if(imdbId){
+    const type=item.type==='series'?'series':'movie';
+    fetch(`https://v3-cinemeta.strem.io/meta/${type}/${imdbId}.json`)
+      .then(r=>r.json()).then(d=>{
+        const m=d.meta||{};
+        if(m.background&&!item.background){
+          const img=document.createElement('img');
+          img.src=m.background; img.alt='';
+          document.getElementById('modal-bd').insertBefore(img,document.getElementById('modal-bd').firstChild);
+          document.getElementById('modal-bd-ph').style.display='none';
+        }
+        if(m.tagline) document.getElementById('modal-tagline').textContent=m.tagline;
+        if(m.description) document.getElementById('modal-overview').textContent=m.description;
+      }).catch(()=>{});
+  }
+
+  // Fetch torrents
+  if(imdbId){
+    try{
+      const res=await fetch(`https://debridmediamanager.com/api/torrents/imdb?imdbId=${imdbId}&filter=all`);
+      const d=await res.json();
+      S.trTorrents=Array.isArray(d)?d:(d.torrents||d.data||[]);
+    }catch{}
+  }
+
+  // Instant cache check
+  if(S.trTorrents.length){
+    const hashes=S.trTorrents.slice(0,80).map(t=>t.hash).filter(Boolean);
+    if(hashes.length){
+      try{
+        const rd=await rGet('/torrents/instantAvailability/'+hashes.join('/'));
+        for(const [h,v] of Object.entries(rd||{}))
+          S.iCache[h.toLowerCase()]=!!(v?.rd&&Object.keys(v.rd).length>0);
+      }catch{}
+    }
+  }
+
+  renderTorrents();
+}
+
+function renderTorrents(){
+  const sorted=[...S.trTorrents].sort((a,b)=>{
+    if(S.trSort==='name') return (a.filename||a.name||'').localeCompare(b.filename||b.name||'');
+    if(S.trSort==='seeders') return (b.seeders||0)-(a.seeders||0);
+    return (b.size||b.bytes||0)-(a.size||a.bytes||0);
+  });
+  document.getElementById('tr-count').textContent=sorted.length+' results';
+  if(!sorted.length){
+    document.getElementById('tr-list').innerHTML='<div class="empty" style="padding:20px 0"><div class="empty-i">🔍</div><div>No torrents found.</div></div>';
+    return;
+  }
+  const show=S.trAll?sorted:sorted.slice(0,20);
+  document.getElementById('tr-list').innerHTML='<div class="tresults">'+show.map((t,i)=>{
+    const hash=(t.hash||'').toLowerCase(), instant=S.iCache[hash];
+    const qb=qBadge(t.filename||t.name||'');
+    return `<div class="tritem">
+      <div class="trname">${esc(t.filename||t.name||t.hash||'—')}</div>
+      <div class="trmeta">
+        ${qb?`<span style="color:${qb.c};font-weight:700;font-size:10px">${qb.l}</span>`:''}
+        <span>${fmtSz(t.size||t.bytes)}</span>
+        ${t.seeders!=null?`<span>🌱 ${t.seeders}</span>`:''}
+        ${instant?'<span class="ibadge">⚡ Cached</span>':''}
+      </div>
+      <button class="btn btn-pri btn-xs" data-hash="${esc(t.hash)}" data-name="${esc(t.filename||t.name||'')}" onclick="addToRD(this)">
+        ${instant?'⚡ Add':'+ Add'}
+      </button>
+    </div>`;
+  }).join('')+'</div>';
+
+  const mw=document.getElementById('tr-more-wrap');
+  if(sorted.length>20&&!S.trAll){
+    mw.style.display='block';
+    document.getElementById('tr-more-btn').textContent='Show all '+sorted.length+' torrents';
+  } else { mw.style.display='none'; }
+}
+
+function closeModal(){
+  document.getElementById('modal-bg').classList.remove('show');
+  document.body.style.overflow='';
+}
+
+// ── ADD TO RD ────────────────────────────────────────────────────────
+async function addToRD(btn){
+  const hash=btn.dataset.hash, name=btn.dataset.name;
+  if(!hash){ toast('No hash.','err'); return; }
+  const orig=btn.innerHTML;
+  btn.innerHTML='<div class="spinner-sm"></div>'; btn.disabled=true;
+  try{
+    const r=await rPost('/torrents/addMagnet',{magnet:'magnet:?xt=urn:btih:'+hash});
+    if(r?.id){
+      await rPost('/torrents/selectFiles/'+r.id,{files:'all'});
+      toast('✅ Added: '+(name||hash).slice(0,55),'ok');
+      btn.innerHTML='✓ Added'; btn.style.cssText='background:rgba(34,197,94,.2);color:#4ade80';
+    }
+  }catch(e){ toast('Failed: '+e.message,'err'); btn.innerHTML=orig; btn.disabled=false; }
+}
+
+async function addMagnet(){
+  let v=document.getElementById('mag-inp').value.trim();
+  if(!v) return;
+  if(!v.startsWith('magnet:')&&/^[0-9a-f]{40,64}$/i.test(v)) v='magnet:?xt=urn:btih:'+v;
+  const btn=document.getElementById('mag-add-btn'), orig=btn.innerHTML;
+  btn.innerHTML='<div class="spinner-sm"></div>'; btn.disabled=true;
+  try{
+    const r=await rPost('/torrents/addMagnet',{magnet:v});
+    if(r?.id){ await rPost('/torrents/selectFiles/'+r.id,{files:'all'}); toast('✅ Added to Real-Debrid!','ok'); document.getElementById('mag-inp').value=''; }
+  }catch(e){ toast('Failed: '+e.message,'err'); }
+  finally{ btn.innerHTML=orig; btn.disabled=false; }
+}
+
+// ── UTILS ─────────────────────────────────────────────────────────────
+function fmtSz(b){ if(!b) return '—'; const g=b/1e9; return g>=1?g.toFixed(2)+' GB':(b/1e6).toFixed(0)+' MB'; }
+function fmtDt(d){ if(!d) return '—'; return new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}); }
+function sColor(s){ return({downloaded:'#4ade80',downloading:'#60a5fa',error:'#f87171',magnet_error:'#f87171',waiting_files_selection:'#fbbf24',queued:'#a78bfa',compressing:'#fb923c',uploading:'#34d399'})[s]||'#4d6a8a'; }
+function qBadge(n){
+  const u=(n||'').toUpperCase();
+  if(u.includes('2160')||u.includes('4K')||u.includes('UHD')) return{l:'4K',c:'#f59e0b'};
+  if(u.includes('1080')) return{l:'1080p',c:'#60a5fa'};
+  if(u.includes('720'))  return{l:'720p',c:'#a78bfa'};
+  if(u.includes('REMUX')) return{l:'REMUX',c:'#f472b6'};
+  if(u.includes('BLURAY')||u.includes('BLU-RAY')) return{l:'BluRay',c:'#22d3ee'};
+  return null;
+}
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function statHtml(v,l){ return `<div class="stat"><div class="stat-v">${v}</div><div class="stat-l">${l}</div></div>`; }
+
+// ── TOAST ─────────────────────────────────────────────────────────────
+let tid=0;
+function toast(msg,type='info'){
+  const el=document.createElement('div');
+  el.className='toast t-'+(type==='ok'?'ok':type==='err'?'err':'info');
+  el.textContent=msg;
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(()=>el.remove(),3600);
+}
+
+// ── WIRING ────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded',()=>{
+
+  // Auth
+  document.getElementById('auth-start-btn').addEventListener('click', startDeviceAuth);
+  document.getElementById('show-manual-btn').addEventListener('click',()=>setStep('manual'));
+  document.getElementById('back-btn').addEventListener('click',()=>setStep('start'));
+  document.getElementById('cancel-auth-btn').addEventListener('click',()=>{ clearInterval(S.pollTimer); setStep('start'); });
+  document.getElementById('manual-connect-btn').addEventListener('click',()=>{
+    const k=document.getElementById('manual-key-inp').value.trim();
+    if(k) connectManualKey(k);
+  });
+  document.getElementById('manual-key-inp').addEventListener('keydown',e=>{ if(e.key==='Enter') document.getElementById('manual-connect-btn').click(); });
+  document.getElementById('disconnect-btn').addEventListener('click', logout);
+
+  // Nav
+  document.querySelectorAll('.ntab').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      if(!S.at) return;
+      const tab=btn.dataset.tab;
+      document.querySelectorAll('.ntab').forEach(b=>b.classList.toggle('on',b===btn));
+      document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+      document.getElementById('pg-'+tab).classList.add('show');
+      if(tab==='library') loadLibrary();
+      if(tab==='movies'){ initBrowseTabs('movie'); loadBrowse('movie',curGenre.movie); }
+      if(tab==='shows'){ initBrowseTabs('tv'); loadBrowse('tv',curGenre.tv); }
+    });
+  });
+
+  // Library controls
+  document.getElementById('lib-filter').addEventListener('input',e=>{ S.libFilter=e.target.value; renderLib(); });
+  document.getElementById('lib-sort').addEventListener('click',e=>{
+    const b=e.target.closest('.sbtn'); if(!b) return;
+    document.querySelectorAll('#lib-sort .sbtn').forEach(x=>x.classList.toggle('on',x===b));
+    S.libSort=b.dataset.sort; renderLib();
+  });
+  document.getElementById('del-sel-btn').addEventListener('click', deleteSel);
+  document.getElementById('lib-refresh').addEventListener('click', loadLibrary);
+  document.getElementById('lib-prev').addEventListener('click',()=>{ if(S.libPage>1){S.libPage--;loadLibrary();} });
+  document.getElementById('lib-next').addEventListener('click',()=>{ S.libPage++;loadLibrary(); });
+
+  // Search
+  document.getElementById('search-btn').addEventListener('click',()=>doSearch(document.getElementById('search-inp').value));
+  document.getElementById('search-inp').addEventListener('keydown',e=>{ if(e.key==='Enter') document.getElementById('search-btn').click(); });
+
+  // Genre tab delegation
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('.gtab'); if(!b) return;
+    loadBrowse(b.dataset.t, b.dataset.g);
+  });
+
+  // Torrent sort
+  document.getElementById('tr-sort').addEventListener('click',e=>{
+    const b=e.target.closest('.sbtn'); if(!b) return;
+    document.querySelectorAll('#tr-sort .sbtn').forEach(x=>x.classList.toggle('on',x===b));
+    S.trSort=b.dataset.sort; renderTorrents();
+  });
+  document.getElementById('tr-more-btn').addEventListener('click',()=>{ S.trAll=true; renderTorrents(); });
+
+  // Modal
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  document.getElementById('modal-bg').addEventListener('click',e=>{ if(e.target===document.getElementById('modal-bg')) closeModal(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+
+  // Magnet
+  document.getElementById('mag-add-btn').addEventListener('click', addMagnet);
+  document.getElementById('mag-inp').addEventListener('keydown',e=>{ if(e.key==='Enter') addMagnet(); });
+
+  // ── STARTUP ────────────────────────────────────────────────────────
+  if(S.at){
+    rGet('/user')
+      .then(u=>{ S.user=u; showApp(u); loadLibrary(); })
+      .catch(()=>{
+        if(S.rt&&S.cid){
+          refreshToken().then(ok=>{
+            if(ok) rGet('/user').then(u=>{ S.user=u; showApp(u); loadLibrary(); }).catch(logout);
+            else clearAuth();
+          });
+        } else clearAuth();
+      });
+  }
+});
+</script>
+</body>
+</html>
