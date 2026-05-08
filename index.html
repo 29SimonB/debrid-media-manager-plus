@@ -2,317 +2,318 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>DMM — Debrid Media Manager</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#05080f;
-  --s0:#080d18;
-  --s1:#0d1526;
-  --s2:#12203a;
-  --bdr:#1c2e4a;
-  --bdr2:#243a5e;
-  --acc:#e8a020;
-  --acc2:#c4820a;
-  --txt:#dde6f5;
-  --sub:#7a92b8;
-  --mut:#3d5478;
-  --ok:#22c55e;
-  --err:#ef4444;
-  --info:#38bdf8;
+  --bg:#05080f;--s0:#070c17;--s1:#0d1526;--s2:#12203a;
+  --bdr:#1c2e4a;--bdr2:#2a3f60;
+  --acc:#e8a020;--acc2:#c4820a;
+  --txt:#dde6f5;--sub:#7a92b8;--mut:#3d5478;
+  --ok:#22c55e;--err:#ef4444;--info:#38bdf8;--warn:#f59e0b;
+  --green:#22c55e;--purple:#a855f7;--cyan:#06b6d4;
 }
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--txt);font-family:'Syne',sans-serif;min-height:100vh;overflow-x:hidden}
-body::before{
-  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:
-    radial-gradient(ellipse 90% 60% at 50% -5%,rgba(232,160,32,.09) 0%,transparent 65%),
-    radial-gradient(ellipse 40% 30% at 90% 80%,rgba(56,189,248,.04) 0%,transparent 60%);
-}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 90% 55% at 50% -5%,rgba(232,160,32,.08) 0%,transparent 60%)}
 ::-webkit-scrollbar{width:5px;height:5px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:var(--bdr2);border-radius:3px}
 
-/* NAV */
-#nav{
-  position:sticky;top:0;z-index:200;
-  height:54px;display:flex;align-items:center;gap:4px;padding:0 20px;
-  background:rgba(5,8,15,.88);backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--bdr);
-}
-.logo{font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:3px;color:var(--acc);margin-right:14px;white-space:nowrap}
+/* ── NAV ── */
+#nav{position:sticky;top:0;z-index:300;height:52px;display:flex;align-items:center;gap:4px;padding:0 18px;
+  background:rgba(5,8,15,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--bdr)}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:3px;color:var(--acc);margin-right:12px;white-space:nowrap;cursor:pointer}
 .logo b{color:var(--txt);font-weight:400}
-.ntab{
-  padding:5px 13px;border-radius:7px;border:none;background:none;
-  color:var(--sub);cursor:pointer;font:600 12px 'Syne',sans-serif;
-  transition:all .15s;white-space:nowrap;letter-spacing:.5px;
-}
+.ntab{padding:5px 12px;border-radius:6px;border:none;background:none;color:var(--sub);cursor:pointer;
+  font:600 12px 'Syne',sans-serif;transition:all .15s;white-space:nowrap}
 .ntab:hover{color:var(--txt);background:rgba(255,255,255,.04)}
 .ntab.on{color:var(--acc);background:rgba(232,160,32,.1)}
-#nav-spacer{flex:1}
-#user-pill{
-  display:flex;align-items:center;gap:8px;
-  background:var(--s1);border:1px solid var(--bdr);border-radius:20px;
-  padding:4px 12px 4px 4px;font-size:12px;
-}
-.uav{
-  width:26px;height:26px;border-radius:50%;
-  background:linear-gradient(135deg,var(--acc),var(--acc2));
-  display:flex;align-items:center;justify-content:center;
-  font-weight:700;font-size:12px;color:#000;
-}
-#disconnect-btn{background:none;border:none;color:var(--mut);cursor:pointer;font-size:11px;margin-left:6px;transition:color .15s}
-#disconnect-btn:hover{color:var(--err)}
+#nav-sp{flex:1}
+#user-pill{display:flex;align-items:center;gap:8px;background:var(--s1);border:1px solid var(--bdr);
+  border-radius:20px;padding:3px 11px 3px 3px;font-size:12px}
+.uav{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;color:#000}
+#dconn-btn{background:none;border:none;color:var(--mut);cursor:pointer;font-size:11px;margin-left:4px;transition:color .15s}
+#dconn-btn:hover{color:var(--err)}
 
-/* PAGES */
-.page{display:none;padding:28px 20px;max-width:1380px;margin:0 auto;position:relative;z-index:1}
+/* ── PAGES ── */
+.page{display:none;padding:24px 18px;max-width:1400px;margin:0 auto;position:relative;z-index:1}
 .page.show{display:block}
-.ptitle{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:2.5px;color:var(--txt);margin-bottom:22px}
+.ptitle{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:2px;color:var(--txt);margin-bottom:20px}
 .ptitle span{color:var(--acc)}
 
-/* AUTH */
-#auth-screen{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  min-height:calc(100vh - 54px);padding:40px 20px;position:relative;z-index:1;
-}
-.auth-card{
-  background:var(--s1);border:1px solid var(--bdr);border-radius:18px;
-  padding:44px 40px;max-width:480px;width:100%;text-align:center;
-  box-shadow:0 24px 80px rgba(0,0,0,.5);
-}
-.auth-icon{font-size:52px;margin-bottom:18px;display:block}
-.auth-title{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:3px;color:var(--acc);margin-bottom:6px}
-.auth-sub{color:var(--sub);font-size:13px;line-height:1.65;margin-bottom:28px}
+/* ── AUTH ── */
+#auth-sc{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:calc(100vh - 52px);padding:40px 18px;position:relative;z-index:1}
+.auth-card{background:var(--s1);border:1px solid var(--bdr);border-radius:16px;padding:40px 36px;
+  max-width:460px;width:100%;text-align:center;box-shadow:0 20px 70px rgba(0,0,0,.5)}
+.auth-icon{font-size:48px;margin-bottom:16px;display:block}
+.auth-title{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:3px;color:var(--acc);margin-bottom:5px}
+.auth-sub{color:var(--sub);font-size:13px;line-height:1.65;margin-bottom:26px}
 .auth-sub a{color:var(--acc);text-decoration:none}
-.auth-sub a:hover{text-decoration:underline}
 #step-start,#step-code,#step-manual{width:100%}
 #step-code,#step-manual{display:none}
-.code-box{
-  background:var(--s2);border:2px solid var(--bdr2);border-radius:12px;
-  padding:24px;margin:18px 0;
-}
-.code-lbl{font-size:11px;color:var(--sub);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
-.device-code{font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:8px;color:var(--acc)}
-.code-url{font-size:13px;color:var(--sub);margin-top:6px}
+.code-box{background:var(--s2);border:2px solid var(--bdr2);border-radius:11px;padding:22px;margin:16px 0}
+.code-lbl{font-size:10px;color:var(--sub);letter-spacing:2px;text-transform:uppercase;margin-bottom:7px}
+.device-code{font-family:'Bebas Neue',sans-serif;font-size:40px;letter-spacing:8px;color:var(--acc)}
+.code-url{font-size:12px;color:var(--sub);margin-top:5px}
 .code-url a{color:var(--info);text-decoration:none}
-.code-url a:hover{text-decoration:underline}
-.poll-row{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:14px;color:var(--sub);font-size:13px}
-.spinner-sm{
-  width:16px;height:16px;border-radius:50%;
-  border:2px solid var(--bdr2);border-top-color:var(--acc);
-  animation:spin .7s linear infinite;display:inline-block;flex-shrink:0;
-}
+.poll-row{display:flex;align-items:center;gap:9px;justify-content:center;margin-top:12px;color:var(--sub);font-size:13px}
+.sp-sm{width:15px;height:15px;border-radius:50%;border:2px solid var(--bdr2);border-top-color:var(--acc);
+  animation:spin .7s linear infinite;display:inline-block;flex-shrink:0}
 @keyframes spin{to{transform:rotate(360deg)}}
-.divider{display:flex;align-items:center;gap:10px;margin:22px 0;color:var(--mut);font-size:11px}
-.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--bdr)}
+.div-or{display:flex;align-items:center;gap:9px;margin:20px 0;color:var(--mut);font-size:11px}
+.div-or::before,.div-or::after{content:'';flex:1;height:1px;background:var(--bdr)}
 
-/* INPUTS + BUTTONS */
-.inp{
-  width:100%;padding:11px 14px;
-  background:rgba(255,255,255,.04);border:1px solid var(--bdr);border-radius:8px;
-  color:var(--txt);font:14px 'Syne',sans-serif;outline:none;transition:border-color .15s;
-}
+/* ── COMMON ── */
+.inp{width:100%;padding:10px 13px;background:rgba(255,255,255,.04);border:1px solid var(--bdr);border-radius:7px;
+  color:var(--txt);font:14px 'Syne',sans-serif;outline:none;transition:border-color .15s}
 .inp:focus{border-color:var(--acc)}
 .inp::placeholder{color:var(--mut)}
-.btn{
-  display:inline-flex;align-items:center;gap:7px;
-  padding:11px 20px;border-radius:8px;border:none;cursor:pointer;
-  font:700 13px 'Syne',sans-serif;letter-spacing:.5px;transition:all .15s;white-space:nowrap;
-}
-.btn-pri{background:var(--acc);color:#000}
-.btn-pri:hover{background:#d49020}
-.btn-pri:disabled{opacity:.45;cursor:not-allowed}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 17px;border-radius:7px;border:none;cursor:pointer;
+  font:700 12px 'Syne',sans-serif;letter-spacing:.4px;transition:all .15s;white-space:nowrap}
+.btn-pri{background:var(--acc);color:#000}.btn-pri:hover{background:#d49020}
+.btn-pri:disabled,.btn-ghost:disabled,.btn-ok:disabled{opacity:.4;cursor:not-allowed}
 .btn-ghost{background:rgba(255,255,255,.05);color:var(--txt);border:1px solid var(--bdr)}
 .btn-ghost:hover{background:rgba(255,255,255,.09)}
+.btn-ok{background:rgba(34,197,94,.15);color:#4ade80;border:1px solid rgba(34,197,94,.3)}
+.btn-ok:hover{background:rgba(34,197,94,.25)}
+.btn-purple{background:rgba(168,85,247,.15);color:#c084fc;border:1px solid rgba(168,85,247,.3)}
+.btn-purple:hover{background:rgba(168,85,247,.25)}
+.btn-cyan{background:rgba(6,182,212,.12);color:#22d3ee;border:1px solid rgba(6,182,212,.28)}
+.btn-cyan:hover{background:rgba(6,182,212,.22)}
 .btn-danger{background:rgba(239,68,68,.12);color:#f87171;border:1px solid rgba(239,68,68,.25)}
 .btn-danger:hover{background:rgba(239,68,68,.22)}
-.btn-sm{padding:7px 13px;font-size:12px}
-.btn-xs{padding:4px 10px;font-size:11px;border-radius:6px}
+.btn-sm{padding:6px 12px;font-size:11px}
+.btn-xs{padding:3px 9px;font-size:11px;border-radius:5px}
 .btn-full{width:100%;justify-content:center}
 
-/* STATS */
-.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
-.stat{background:var(--s1);border:1px solid var(--bdr);border-radius:10px;padding:14px 18px;flex:1;min-width:130px}
-.stat-v{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--acc);letter-spacing:1px}
-.stat-l{font-size:11px;color:var(--mut);margin-top:2px;letter-spacing:.5px}
+/* ── STATS ── */
+.stats{display:flex;gap:11px;flex-wrap:wrap;margin-bottom:20px}
+.stat{background:var(--s1);border:1px solid var(--bdr);border-radius:9px;padding:13px 16px;flex:1;min-width:120px}
+.stat-v{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--acc);letter-spacing:1px}
+.stat-l{font-size:10px;color:var(--mut);margin-top:1px;letter-spacing:.5px}
 
-/* TOOLBAR */
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
-.toolbar .inp{max-width:260px}
-.sgrp{display:flex;gap:5px}
-.sbtn{
-  padding:6px 12px;border-radius:6px;border:1px solid var(--bdr);background:none;
-  color:var(--sub);cursor:pointer;font:600 11px 'Syne',sans-serif;letter-spacing:.3px;transition:all .15s;
-}
+/* ── LIB TOOLBAR ── */
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.toolbar .inp{max-width:250px}
+.sgrp{display:flex;gap:4px}
+.sbtn{padding:5px 11px;border-radius:5px;border:1px solid var(--bdr);background:none;color:var(--sub);
+  cursor:pointer;font:600 11px 'Syne',sans-serif;transition:all .15s}
 .sbtn.on{color:var(--acc);border-color:var(--acc);background:rgba(232,160,32,.08)}
 .sbtn:hover:not(.on){color:var(--txt)}
 
-/* TORRENT LIST */
-.tlist{display:flex;flex-direction:column;gap:7px}
-.titem{
-  background:var(--s1);border:1px solid var(--bdr);border-radius:9px;
-  padding:13px 15px;display:flex;align-items:center;gap:13px;
-  transition:border-color .15s,background .15s;cursor:pointer;
-}
+/* ── LIB LIST ── */
+.tlist{display:flex;flex-direction:column;gap:6px}
+.titem{background:var(--s1);border:1px solid var(--bdr);border-radius:8px;padding:12px 14px;
+  display:flex;align-items:center;gap:12px;transition:border-color .15s,background .15s;cursor:pointer}
 .titem:hover{border-color:var(--bdr2)}
 .titem.sel{border-color:var(--acc);background:rgba(232,160,32,.04)}
-.tdot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.tdot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
 .tname{flex:1;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tmeta{display:flex;gap:14px;flex-shrink:0;font-size:11px;color:var(--sub)}
-.tact{display:flex;gap:6px;flex-shrink:0}
-.qtag{font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;flex-shrink:0;border:1px solid currentColor;background:rgba(0,0,0,.3)}
+.tmeta{display:flex;gap:12px;flex-shrink:0;font-size:11px;color:var(--sub)}
+.qtag{font-size:9px;font-weight:700;padding:2px 5px;border-radius:3px;flex-shrink:0;border:1px solid currentColor;background:rgba(0,0,0,.3)}
 .prog{height:3px;background:var(--bdr);border-radius:2px;overflow:hidden;margin-top:4px}
-.prog-fill{height:100%;background:linear-gradient(90deg,var(--acc),#f59e0b);border-radius:2px;transition:width .3s}
+.prog-f{height:100%;background:linear-gradient(90deg,var(--acc),#f59e0b);border-radius:2px;transition:width .3s}
 
-/* MEDIA GRID */
-.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}
-.mcard{background:var(--s1);border:1px solid var(--bdr);border-radius:10px;overflow:hidden;cursor:pointer;transition:all .2s;position:relative}
-.mcard:hover{border-color:var(--acc);transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.45)}
+/* ── MEDIA GRID ── */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.mcard{background:var(--s1);border:1px solid var(--bdr);border-radius:9px;overflow:hidden;
+  cursor:pointer;transition:all .2s;position:relative}
+.mcard:hover{border-color:var(--acc);transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.45)}
 .mcard img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;background:#0a1020}
-.mpph{width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,var(--s1),var(--s2));display:flex;align-items:center;justify-content:center;font-size:38px}
-.mbody{padding:9px}
-.mttl{font-size:12px;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.mmeta{font-size:11px;color:var(--sub);margin-top:3px}
-.mrating{position:absolute;top:7px;right:7px;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;background:rgba(0,0,0,.75);color:#fbbf24}
+.mpph{width:100%;aspect-ratio:2/3;background:linear-gradient(135deg,var(--s1),var(--s2));
+  display:flex;align-items:center;justify-content:center;font-size:36px}
+.mbody{padding:8px}
+.mttl{font-size:11px;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden}
+.mmeta{font-size:10px;color:var(--sub);margin-top:2px}
+.mrating{position:absolute;top:6px;right:6px;font-size:10px;font-weight:700;padding:2px 5px;
+  border-radius:3px;background:rgba(0,0,0,.75);color:#fbbf24}
 
-/* GENRE TABS */
-.gtabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}
-.gtab{padding:6px 14px;border-radius:6px;border:1px solid var(--bdr);background:none;color:var(--sub);cursor:pointer;font:600 12px 'Syne',sans-serif;transition:all .15s}
+/* ── GENRE TABS ── */
+.gtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.gtab{padding:5px 13px;border-radius:5px;border:1px solid var(--bdr);background:none;color:var(--sub);
+  cursor:pointer;font:600 11px 'Syne',sans-serif;transition:all .15s}
 .gtab.on{color:var(--acc);border-color:var(--acc);background:rgba(232,160,32,.08)}
 .gtab:hover:not(.on){color:var(--txt)}
 
-/* SEARCH BAR */
-.sbar{display:flex;gap:10px;margin-bottom:26px}
-.sbar .inp{font-size:15px;padding:13px 16px}
+/* ── SEARCH BAR ── */
+.sbar{display:flex;gap:9px;margin-bottom:24px}
+.sbar .inp{font-size:15px;padding:12px 15px}
 
-/* MODAL */
-#modal-bg{
-  display:none;position:fixed;inset:0;z-index:500;
-  background:rgba(3,5,10,.88);backdrop-filter:blur(8px);
-  overflow-y:auto;padding:36px 16px;
-}
-#modal-bg.show{display:flex;align-items:flex-start;justify-content:center}
-#modal{
-  background:var(--s0);border:1px solid var(--bdr);border-radius:16px;
-  overflow:hidden;width:100%;max-width:840px;
-  animation:mup .22s ease;
-}
-@keyframes mup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-#modal-bd{position:relative;height:240px;overflow:hidden}
-#modal-bd img{width:100%;height:100%;object-fit:cover;opacity:.3;display:block}
-#modal-bd-ph{width:100%;height:100%;background:linear-gradient(135deg,#060e1c,#112040)}
-.mbd-g{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 25%,var(--s0) 100%)}
-#modal-close{
-  position:absolute;top:12px;right:12px;
-  background:rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.1);
-  color:var(--txt);border-radius:7px;padding:5px 11px;cursor:pointer;
-  font:600 12px 'Syne',sans-serif;transition:all .15s;
-}
-#modal-close:hover{background:rgba(0,0,0,.9)}
-#modal-hd{display:flex;gap:18px;padding:0 26px 18px;margin-top:-70px;position:relative}
-#modal-poster{width:110px;height:165px;border-radius:9px;object-fit:cover;flex-shrink:0;border:2px solid var(--bdr);box-shadow:0 8px 30px rgba(0,0,0,.6);display:none}
-#modal-poster-ph{width:110px;height:165px;border-radius:9px;flex-shrink:0;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:38px}
-#modal-info{padding-top:78px;flex:1;min-width:0}
-#modal-title{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1.5px;line-height:1.1}
-#modal-tagline{font-size:12px;color:var(--sub);font-style:italic;margin-top:3px}
-.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
-.chip{font-size:11px;padding:3px 9px;border-radius:20px;border:1px solid var(--bdr);color:var(--sub)}
-.chip-a{border-color:var(--acc);color:var(--acc);background:rgba(232,160,32,.07)}
-#modal-body{padding:0 26px 26px}
-#modal-overview{font-size:13px;color:var(--sub);line-height:1.7;margin-bottom:22px;max-height:72px;overflow:hidden}
-.slabel{font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:2.5px;color:var(--acc);margin-bottom:11px;margin-top:20px}
-.tresults{display:flex;flex-direction:column;gap:7px}
-.tritem{background:rgba(255,255,255,.025);border:1px solid var(--bdr);border-radius:8px;padding:11px 13px;display:flex;align-items:center;gap:11px;transition:border-color .15s}
-.tritem:hover{border-color:var(--bdr2)}
-.trname{flex:1;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.trmeta{display:flex;gap:11px;font-size:11px;color:var(--sub);flex-shrink:0;align-items:center}
-.ibadge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:5px;background:rgba(34,197,94,.12);color:#4ade80;border:1px solid rgba(34,197,94,.28)}
-.mag-row{display:flex;gap:9px;margin-top:6px}
+/* ═══════════════════════════════════════════════
+   DETAIL PAGE (replaces modal — full page view)
+═══════════════════════════════════════════════ */
+#pg-detail{display:none;position:relative;z-index:1}
+#pg-detail.show{display:block}
 
-/* TOAST */
-#toasts{position:fixed;bottom:22px;right:22px;z-index:999;display:flex;flex-direction:column;gap:9px;pointer-events:none}
-.toast{padding:11px 17px;border-radius:9px;font-size:13px;font-weight:600;backdrop-filter:blur(12px);max-width:330px;animation:tin .2s ease}
-@keyframes tin{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+/* Hero */
+#det-hero{position:relative;height:280px;overflow:hidden}
+#det-hero-img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;opacity:.38}
+#det-hero-ph{width:100%;height:100%;background:linear-gradient(135deg,#050c1c,#0e1e3a)}
+#det-hero-grad{position:absolute;inset:0;
+  background:linear-gradient(to right,rgba(5,8,15,.95) 0%,rgba(5,8,15,.5) 50%,transparent 100%),
+             linear-gradient(to top,var(--bg) 0%,transparent 40%)}
+#det-hero-content{position:absolute;inset:0;display:flex;align-items:flex-end;padding:0 22px 22px}
+#det-poster{width:100px;height:150px;border-radius:8px;object-fit:cover;flex-shrink:0;
+  border:2px solid var(--bdr);box-shadow:0 6px 24px rgba(0,0,0,.6);display:none}
+#det-poster-ph{width:100px;height:150px;border-radius:8px;flex-shrink:0;background:var(--s2);
+  display:flex;align-items:center;justify-content:center;font-size:32px}
+#det-info{margin-left:18px;flex:1;min-width:0}
+#det-title{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:1.5px;line-height:1.05;
+  text-shadow:0 2px 8px rgba(0,0,0,.8)}
+#det-meta-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+.det-badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;border:1px solid var(--bdr)}
+.det-badge-ok{background:rgba(34,197,94,.15);color:#4ade80;border-color:rgba(34,197,94,.3)}
+.det-badge-warn{background:rgba(245,158,11,.12);color:#fbbf24;border-color:rgba(245,158,11,.3)}
+#det-overview{font-size:12px;color:var(--sub);margin-top:6px;line-height:1.6;max-width:640px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#det-back-btn{position:absolute;top:14px;right:16px;z-index:10;background:rgba(0,0,0,.65);
+  border:1px solid rgba(255,255,255,.1);color:var(--txt);border-radius:7px;padding:5px 11px;
+  cursor:pointer;font:600 12px 'Syne',sans-serif;transition:all .15s}
+#det-back-btn:hover{background:rgba(0,0,0,.9)}
+
+/* Season tabs */
+#det-seasons-wrap{background:rgba(8,13,24,.9);border-bottom:1px solid var(--bdr);
+  padding:10px 22px;display:flex;align-items:center;gap:8px;flex-wrap:nowrap;overflow-x:auto}
+#det-seasons-wrap::-webkit-scrollbar{height:0}
+.sn-tab{padding:4px 13px;border-radius:5px;border:1px solid var(--bdr);background:none;
+  color:var(--sub);cursor:pointer;font:600 11px 'Syne',sans-serif;white-space:nowrap;transition:all .15s}
+.sn-tab.on{color:#000;background:var(--acc);border-color:var(--acc)}
+.sn-tab:hover:not(.on){color:var(--txt)}
+
+/* Action buttons row */
+#det-actions{padding:12px 22px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+  background:rgba(8,13,24,.7);border-bottom:1px solid var(--bdr)}
+
+/* Filter bar */
+#det-filter-bar{padding:10px 22px;display:flex;align-items:center;gap:9px;
+  background:rgba(5,8,15,.8);border-bottom:1px solid var(--bdr)}
+#det-filter-inp{flex:1;max-width:320px;padding:7px 11px;font-size:12px}
+#det-count-lbl{margin-left:auto;font-size:11px;color:var(--sub);white-space:nowrap}
+#det-reset-btn{font-size:11px}
+
+/* Quick filter chips */
+#det-chips{padding:9px 22px;display:flex;gap:6px;flex-wrap:wrap;
+  border-bottom:1px solid var(--bdr);background:rgba(5,8,15,.6)}
+.qchip{padding:3px 11px;border-radius:20px;border:1px solid var(--bdr);background:none;
+  color:var(--sub);cursor:pointer;font:600 11px 'Syne',sans-serif;transition:all .15s}
+.qchip.on{color:var(--acc);border-color:var(--acc);background:rgba(232,160,32,.1)}
+.qchip.on-green{color:#4ade80;border-color:rgba(34,197,94,.4);background:rgba(34,197,94,.1)}
+.qchip.on-purple{color:#c084fc;border-color:rgba(168,85,247,.4);background:rgba(168,85,247,.1)}
+.qchip.on-blue{color:#60a5fa;border-color:rgba(96,165,250,.4);background:rgba(96,165,250,.1)}
+.qchip:hover:not(.on):not(.on-green):not(.on-purple):not(.on-blue){color:var(--txt)}
+
+/* Torrent card grid */
+#det-grid-wrap{padding:16px 22px;min-height:200px}
+#det-status-bar{padding:8px 22px;display:flex;align-items:center;gap:8px;
+  border-top:1px solid var(--bdr);font-size:11px;color:var(--sub)}
+
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.tcard{background:var(--s1);border:1px solid var(--bdr);border-radius:8px;padding:13px 14px;
+  display:flex;flex-direction:column;gap:8px;transition:border-color .15s}
+.tcard:hover{border-color:var(--bdr2)}
+.tcard-title{font-size:12px;font-weight:600;line-height:1.4;color:var(--txt);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tcard-folder{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--sub)}
+.tcard-folder .ftype{font-size:10px;padding:1px 6px;border-radius:3px;font-weight:700}
+.ftype-complete{background:rgba(34,197,94,.12);color:#4ade80;border:1px solid rgba(34,197,94,.25)}
+.ftype-incomplete{background:rgba(239,68,68,.12);color:#f87171;border:1px solid rgba(239,68,68,.25)}
+.ftype-single{background:rgba(96,165,250,.12);color:#60a5fa;border:1px solid rgba(96,165,250,.25)}
+.ftype-extras{background:rgba(168,85,247,.12);color:#c084fc;border:1px solid rgba(168,85,247,.25)}
+.tcard-sizes{font-size:11px;color:var(--sub);display:flex;gap:12px;flex-wrap:wrap}
+.tcard-sizes b{color:var(--txt)}
+.tcard-btns{display:flex;gap:5px;flex-wrap:wrap;margin-top:2px}
+.tcard-btns .btn{padding:4px 9px;font-size:10px;border-radius:5px;gap:3px}
+.qbadge{font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;border:1px solid currentColor;
+  background:rgba(0,0,0,.3);flex-shrink:0}
+
+/* Magnet section */
+#det-magnet{padding:16px 22px;border-top:1px solid var(--bdr);display:flex;gap:9px;align-items:center}
+#det-magnet .inp{font-size:13px}
+
+/* ── MODAL (legacy — still used for simple confirm) ── */
+/* ── TOAST ── */
+#toasts{position:fixed;bottom:20px;right:20px;z-index:999;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{padding:10px 16px;border-radius:8px;font-size:13px;font-weight:600;backdrop-filter:blur(12px);max-width:320px;animation:tin .2s ease}
+@keyframes tin{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
 .t-ok{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.28);color:#4ade80}
 .t-err{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.28);color:#f87171}
 .t-info{background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.28);color:#7dd3fc}
 
-.spinner{width:30px;height:30px;border-radius:50%;border:3px solid var(--bdr);border-top-color:var(--acc);animation:spin .7s linear infinite;margin:44px auto}
-.empty{text-align:center;padding:52px 20px;color:var(--sub)}
-.empty-i{font-size:40px;margin-bottom:10px;opacity:.45}
+.spinner{width:28px;height:28px;border-radius:50%;border:3px solid var(--bdr);border-top-color:var(--acc);
+  animation:spin .7s linear infinite;margin:40px auto}
+.empty{text-align:center;padding:48px 20px;color:var(--sub)}
+.empty-i{font-size:38px;margin-bottom:9px;opacity:.4}
 
-@media(max-width:600px){
-  #nav{padding:0 10px;gap:2px}
-  .logo{font-size:17px}
-  .ntab{padding:4px 9px;font-size:11px}
-  .page{padding:16px 12px}
-  .mgrid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
-  .tmeta{display:none}
-  #modal-hd{padding:0 14px 14px}
-  #modal-body{padding:0 14px 18px}
-  .auth-card{padding:28px 20px}
+@media(max-width:640px){
+  #nav{padding:0 9px;gap:2px}.logo{font-size:17px}.ntab{padding:4px 8px;font-size:11px}
+  .page{padding:14px 10px}
+  .mgrid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+  .tgrid{grid-template-columns:1fr 1fr}
+  #det-hero{height:200px}
+  #det-hero-content{padding:0 12px 14px}
+  #det-info{margin-left:10px}
+  #det-title{font-size:22px}
+  #det-sessions-wrap,#det-actions,#det-filter-bar,#det-chips,#det-grid-wrap{padding-left:12px;padding-right:12px}
 }
 </style>
 </head>
 <body>
 
+<!-- NAV -->
 <nav id="nav">
-  <span class="logo">DMM<b>+</b></span>
+  <span class="logo" onclick="goHome()">DMM<b>+</b></span>
   <button class="ntab on" data-tab="library">Library</button>
   <button class="ntab" data-tab="search">Search</button>
   <button class="ntab" data-tab="movies">Movies</button>
   <button class="ntab" data-tab="shows">TV Shows</button>
-  <span id="nav-spacer"></span>
+  <span id="nav-sp"></span>
   <div id="user-pill" style="display:none">
-    <div class="uav" id="user-av">?</div>
-    <span id="user-name">—</span>
-    <button id="disconnect-btn">✕</button>
+    <div class="uav" id="uav">?</div>
+    <span id="uname">—</span>
+    <button id="dconn-btn">✕</button>
   </div>
 </nav>
 
 <!-- AUTH -->
-<div id="auth-screen">
+<div id="auth-sc">
   <div class="auth-card">
     <span class="auth-icon">📡</span>
     <div class="auth-title">Connect Real-Debrid</div>
-    <p class="auth-sub">
-      Authorize via Real-Debrid's secure device flow.<br>
-      Your browser will open the RD page automatically — just enter the code shown.
-    </p>
+    <p class="auth-sub">Authorize via the secure device flow — your browser opens the RD page automatically.</p>
     <div id="step-start">
       <button class="btn btn-pri btn-full" id="auth-start-btn">⚡ Connect with Real-Debrid</button>
-      <div class="divider">or</div>
+      <div class="div-or">or</div>
       <button class="btn btn-ghost btn-full btn-sm" id="show-manual-btn">Enter API Key Manually</button>
     </div>
     <div id="step-code">
       <div class="code-box">
-        <div class="code-lbl">Your verification code</div>
-        <div class="device-code" id="device-code-text">——</div>
-        <div class="code-url">Visit <a id="verify-link" href="https://real-debrid.com/device" target="_blank">real-debrid.com/device</a> and enter this code</div>
+        <div class="code-lbl">Verification code</div>
+        <div class="device-code" id="dc-text">——</div>
+        <div class="code-url">Visit <a id="vlink" href="https://real-debrid.com/device" target="_blank">real-debrid.com/device</a></div>
       </div>
-      <div class="poll-row">
-        <div class="spinner-sm"></div>
-        <span id="poll-status">Waiting for authorization…</span>
-      </div>
-      <div style="margin-top:14px">
-        <button class="btn btn-ghost btn-full btn-sm" id="cancel-auth-btn">Cancel</button>
-      </div>
+      <div class="poll-row"><div class="sp-sm"></div><span id="poll-st">Waiting…</span></div>
+      <div style="margin-top:12px"><button class="btn btn-ghost btn-full btn-sm" id="cancel-auth-btn">Cancel</button></div>
     </div>
     <div id="step-manual">
-      <div style="display:flex;flex-direction:column;gap:11px">
-        <input class="inp" id="manual-key-inp" type="password" placeholder="Paste Real-Debrid API key…">
-        <button class="btn btn-pri btn-full" id="manual-connect-btn">Connect</button>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <input class="inp" id="mk-inp" type="password" placeholder="Paste Real-Debrid API key…">
+        <button class="btn btn-pri btn-full" id="mk-conn-btn">Connect</button>
         <button class="btn btn-ghost btn-full btn-sm" id="back-btn">← Back</button>
       </div>
     </div>
-    <p style="margin-top:18px;font-size:11px;color:var(--mut)">Credentials stored locally only — never sent to any third party.</p>
+    <p style="margin-top:16px;font-size:11px;color:var(--mut)">Credentials stored locally — never sent to any third party.</p>
   </div>
 </div>
 
-<!-- PAGES -->
+<!-- LIBRARY -->
 <div class="page" id="pg-library">
   <div class="ptitle">My <span>Library</span></div>
   <div class="stats" id="lib-stats"></div>
@@ -324,9 +325,9 @@ body::before{
       <button class="sbtn" data-sort="size">Size</button>
       <button class="sbtn" data-sort="status">Status</button>
     </div>
-    <button class="btn btn-danger btn-sm" id="del-sel-btn" style="display:none">🗑 Delete Selected</button>
+    <button class="btn btn-danger btn-sm" id="del-sel-btn" style="display:none">🗑 Delete Sel.</button>
     <button class="btn btn-ghost btn-sm" id="lib-refresh">↻ Refresh</button>
-    <div style="display:flex;gap:6px;margin-left:auto">
+    <div style="display:flex;gap:5px;margin-left:auto">
       <button class="btn btn-ghost btn-sm" id="lib-prev">← Prev</button>
       <button class="btn btn-ghost btn-sm" id="lib-next">Next →</button>
     </div>
@@ -334,6 +335,7 @@ body::before{
   <div id="lib-content"><div class="spinner"></div></div>
 </div>
 
+<!-- SEARCH -->
 <div class="page" id="pg-search">
   <div class="ptitle">Search <span>Content</span></div>
   <div class="sbar">
@@ -343,286 +345,247 @@ body::before{
   <div id="search-content"><div class="empty"><div class="empty-i">🎬</div><div>Search for any movie or TV show.</div></div></div>
 </div>
 
+<!-- MOVIES -->
 <div class="page" id="pg-movies">
   <div class="ptitle">Browse <span>Movies</span></div>
   <div class="gtabs" id="movie-gtabs"></div>
   <div id="movies-content"><div class="spinner"></div></div>
 </div>
 
+<!-- TV SHOWS -->
 <div class="page" id="pg-shows">
   <div class="ptitle">Browse <span>TV Shows</span></div>
   <div class="gtabs" id="show-gtabs"></div>
   <div id="shows-content"><div class="spinner"></div></div>
 </div>
 
-<!-- MODAL -->
-<div id="modal-bg">
-  <div id="modal">
-    <div id="modal-bd">
-      <div id="modal-bd-ph"></div>
-      <div class="mbd-g"></div>
-      <button id="modal-close">✕ Close</button>
-    </div>
-    <div id="modal-hd">
-      <div id="modal-poster-ph">🎬</div>
-      <img id="modal-poster" alt="">
-      <div id="modal-info">
-        <div id="modal-title">—</div>
-        <div id="modal-tagline"></div>
-        <div class="chips" id="modal-chips"></div>
-      </div>
-    </div>
-    <div id="modal-body">
-      <div id="modal-overview"></div>
-      <div class="slabel">AVAILABLE TORRENTS</div>
-      <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:11px">
-        <span style="font-size:11px;color:var(--sub)">Sort:</span>
-        <div class="sgrp" id="tr-sort">
-          <button class="sbtn on" data-sort="size">Size</button>
-          <button class="sbtn" data-sort="name">Name</button>
-          <button class="sbtn" data-sort="seeders">Seeders</button>
-        </div>
-        <span id="tr-count" style="margin-left:auto;font-size:11px;color:var(--sub)"></span>
-      </div>
-      <div id="tr-list"></div>
-      <div id="tr-more-wrap" style="display:none;margin-top:10px">
-        <button class="btn btn-ghost btn-full btn-sm" id="tr-more-btn">Show all torrents</button>
-      </div>
-      <div class="slabel" style="margin-top:22px">ADD BY MAGNET / HASH</div>
-      <div class="mag-row">
-        <input class="inp" id="mag-inp" placeholder="Paste magnet link or info hash…">
-        <button class="btn btn-pri" id="mag-add-btn">Add</button>
+<!-- DETAIL PAGE (full-page, replaces modal) -->
+<div id="pg-detail">
+  <!-- Hero -->
+  <div id="det-hero">
+    <div id="det-hero-ph"></div>
+    <div id="det-hero-grad"></div>
+    <button id="det-back-btn">← Go Home</button>
+    <div id="det-hero-content">
+      <div id="det-poster-ph">🎬</div>
+      <img id="det-poster" alt="">
+      <div id="det-info">
+        <div id="det-title">—</div>
+        <div id="det-meta-row"></div>
+        <div id="det-overview"></div>
       </div>
     </div>
   </div>
+
+  <!-- Season tabs (TV only) -->
+  <div id="det-seasons-wrap" style="display:none"></div>
+
+  <!-- Action buttons -->
+  <div id="det-actions">
+    <button class="btn btn-ghost btn-sm" id="act-check-rd">🔍 Check RD</button>
+    <button class="btn btn-ok btn-sm" id="act-instant-season">⚡ Instant RD (Season)</button>
+    <button class="btn btn-ok btn-sm" id="act-instant-ep">⚡ Instant RD (Every Ep)</button>
+    <button class="btn btn-purple btn-sm" id="act-stremio">▶ Stremio</button>
+    <div style="margin-left:auto;display:flex;gap:7px;align-items:center">
+      <input class="inp" id="det-mag-inp" placeholder="Magnet / hash…" style="width:220px;padding:6px 10px;font-size:12px">
+      <button class="btn btn-pri btn-sm" id="det-mag-btn">Add</button>
+    </div>
+  </div>
+
+  <!-- Filter bar -->
+  <div id="det-filter-bar">
+    <input class="inp" id="det-filter" placeholder="Filter results, supports regex…">
+    <span id="det-count-lbl"></span>
+    <button class="btn btn-ghost btn-sm" id="det-reset-btn">↺ Reset</button>
+  </div>
+
+  <!-- Quick filter chips -->
+  <div id="det-chips"></div>
+
+  <!-- Torrent grid -->
+  <div id="det-grid-wrap"><div class="spinner"></div></div>
+
+  <!-- Status bar -->
+  <div id="det-status-bar">
+    <span id="det-status-txt"></span>
+    <span id="det-sp" style="display:none"><div class="sp-sm" style="width:12px;height:12px;border-width:1.5px"></div></span>
+  </div>
+
+  <!-- Direct magnet add -->
 </div>
 
 <div id="toasts"></div>
 
 <script>
-/* ===================================================================
-   DEBRID MEDIA MANAGER — Full HTML Edition
-   =================================================================== */
+/* =====================================================================
+   DEBRID MEDIA MANAGER — Full HTML Edition v3
+   ===================================================================== */
 
-const RD      = 'https://api.real-debrid.com/rest/1.0';
-const RD_OAUTH= 'https://api.real-debrid.com/oauth/v2';
-const OC_ID   = 'X245A4XAIBGVM'; // RD open-source client ID (public)
+const RD='https://api.real-debrid.com/rest/1.0';
+const RD_OAUTH='https://api.real-debrid.com/oauth/v2';
+const OC_ID='X245A4XAIBGVM';
 
-// ── STATE ────────────────────────────────────────────────────────────
-const S = {
-  at: ls('dmm_at') || '',          // access token
-  rt: ls('dmm_rt') || '',          // refresh token
-  cid: ls('dmm_cid') || '',        // client id
-  cs: ls('dmm_cs') || '',          // client secret
-  user: null,
-  torrents: [],
-  libPage: 1, libSort: 'added', libFilter: '', libSel: new Set(),
-  trTorrents: [], trSort: 'size', trAll: false, iCache: {},
-  pollTimer: null,
+const S={
+  at:ls('dmm_at')||'', rt:ls('dmm_rt')||'', cid:ls('dmm_cid')||'', cs:ls('dmm_cs')||'',
+  user:null,
+  torrents:[], libPage:1, libSort:'added', libFilter:'', libSel:new Set(),
+  // detail page state
+  det:null,        // current item metadata
+  detType:'movie', // 'movie' | 'series'
+  detSeason:1,     // selected season
+  detSeasons:[],   // list of season numbers
+  detTorrents:[],  // all fetched torrents
+  detFilter:'',    // text/regex filter
+  detActiveChips:new Set(), // active quick-filter chips
+  detICache:{},    // hash -> bool (instant RD)
+  detSort:'size',
+  detAll:false,
+  detLoading:false,
+  detLoadTime:null,
+  pollTimer:null,
 };
 
-function ls(k){ return localStorage.getItem(k) }
-function lss(k,v){ localStorage.setItem(k,v) }
-function lsr(...ks){ ks.forEach(k=>localStorage.removeItem(k)) }
-function saveAuth(){ lss('dmm_at',S.at); lss('dmm_rt',S.rt); lss('dmm_cid',S.cid); lss('dmm_cs',S.cs) }
-function clearAuth(){ S.at=S.rt=S.cid=S.cs=''; S.user=null; lsr('dmm_at','dmm_rt','dmm_cid','dmm_cs') }
+function ls(k){return localStorage.getItem(k)}
+function lss(k,v){localStorage.setItem(k,v)}
+function lsr(...ks){ks.forEach(k=>localStorage.removeItem(k))}
+function saveAuth(){lss('dmm_at',S.at);lss('dmm_rt',S.rt);lss('dmm_cid',S.cid);lss('dmm_cs',S.cs)}
+function clearAuth(){S.at=S.rt=S.cid=S.cs='';S.user=null;lsr('dmm_at','dmm_rt','dmm_cid','dmm_cs')}
 
-// ── RD API ────────────────────────────────────────────────────────────
-async function rdReq(path, opts={}){
-  const r = await fetch(RD+path,{...opts, headers:{Authorization:'Bearer '+S.at,...(opts.headers||{})}});
-  if(r.status===401){
-    if(await refreshToken()) return rdReq(path,opts);
-    throw new Error('Session expired — reconnect.');
-  }
-  if(!r.ok){
-    let m=r.statusText;
-    try{const j=await r.clone().json();m=j.error||m}catch{}
-    throw new Error('RD '+r.status+': '+m);
-  }
-  if(r.status===204) return {};
+/* ── RD API ── */
+async function rdReq(path,opts={}){
+  const r=await fetch(RD+path,{...opts,headers:{Authorization:'Bearer '+S.at,...(opts.headers||{})}});
+  if(r.status===401){if(await refreshToken())return rdReq(path,opts);throw new Error('Session expired.')}
+  if(!r.ok){let m=r.statusText;try{const j=await r.clone().json();m=j.error||m}catch{}throw new Error('RD '+r.status+': '+m)}
+  if(r.status===204)return{};
   const ct=r.headers.get('content-type')||'';
   return ct.includes('json')?r.json():r.text();
 }
-const rGet = p => rdReq(p);
-const rPost = (p,b) => rdReq(p,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(b).toString()});
-const rDel  = p => rdReq(p,{method:'DELETE'});
+const rGet=p=>rdReq(p);
+const rPost=(p,b)=>rdReq(p,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(b).toString()});
+const rDel=p=>rdReq(p,{method:'DELETE'});
 
 async function refreshToken(){
-  if(!S.rt||!S.cid) return false;
+  if(!S.rt||!S.cid)return false;
   try{
-    const r=await fetch(RD_OAUTH+'/token',{
-      method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
-      body:new URLSearchParams({client_id:S.cid,client_secret:S.cs,code:S.rt,grant_type:'http://oauth.net/grant_type/device/1.0'}).toString()
-    });
-    if(!r.ok) return false;
-    const d=await r.json();
-    S.at=d.access_token;
-    if(d.refresh_token) S.rt=d.refresh_token;
-    saveAuth(); return true;
+    const r=await fetch(RD_OAUTH+'/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body:new URLSearchParams({client_id:S.cid,client_secret:S.cs,code:S.rt,grant_type:'http://oauth.net/grant_type/device/1.0'}).toString()});
+    if(!r.ok)return false;
+    const d=await r.json();S.at=d.access_token;if(d.refresh_token)S.rt=d.refresh_token;saveAuth();return true;
   }catch{return false}
 }
 
-// ── DEVICE AUTH FLOW ─────────────────────────────────────────────────
+/* ── DEVICE AUTH ── */
 async function startDeviceAuth(){
   setStep('code');
   try{
-    const res = await fetch(`${RD_OAUTH}/device/code?client_id=${OC_ID}&new_credentials=yes`);
-    if(!res.ok) throw new Error('Failed to start auth.');
-    const d = await res.json();
-
-    const code = d.user_code;
-    const verifyUrl = d.verification_url || 'https://real-debrid.com/device';
-    const interval  = (d.interval||5)*1000;
-    const expires   = d.expires_in||300;
-    const devCode   = d.device_code;
-
-    document.getElementById('device-code-text').textContent = code;
-    const vl = document.getElementById('verify-link');
-    vl.href = verifyUrl;
-    vl.textContent = verifyUrl;
-
-    // Auto-open verification page
-    window.open(verifyUrl, '_blank');
-
-    let polls = 0;
-    const maxPolls = Math.ceil(expires*1000/interval);
-
-    S.pollTimer = setInterval(async()=>{
+    const res=await fetch(`${RD_OAUTH}/device/code?client_id=${OC_ID}&new_credentials=yes`);
+    if(!res.ok)throw new Error('Failed to start auth.');
+    const d=await res.json();
+    const code=d.user_code, verifyUrl=d.verification_url||'https://real-debrid.com/device';
+    const interval=(d.interval||5)*1000, expires=d.expires_in||300, devCode=d.device_code;
+    document.getElementById('dc-text').textContent=code;
+    const vl=document.getElementById('vlink'); vl.href=verifyUrl; vl.textContent=verifyUrl;
+    window.open(verifyUrl,'_blank');
+    let polls=0; const maxPolls=Math.ceil(expires*1000/interval);
+    S.pollTimer=setInterval(async()=>{
       polls++;
-      const remaining = Math.max(0, expires - Math.round(polls*interval/1000));
-      document.getElementById('poll-status').textContent = `Waiting for authorization… (${remaining}s)`;
-      if(polls>maxPolls){ clearInterval(S.pollTimer); setStep('start'); toast('Authorization timed out.','err'); return; }
-
+      document.getElementById('poll-st').textContent=`Waiting… (${Math.max(0,expires-Math.round(polls*interval/1000))}s)`;
+      if(polls>maxPolls){clearInterval(S.pollTimer);setStep('start');toast('Auth timed out.','err');return}
       try{
-        const cr = await fetch(`${RD_OAUTH}/device/credentials?client_id=${OC_ID}&code=${devCode}`);
-        if(!cr.ok) return; // still pending
-        const creds = await cr.json();
-        if(!creds.client_id) return;
+        const cr=await fetch(`${RD_OAUTH}/device/credentials?client_id=${OC_ID}&code=${devCode}`);
+        if(!cr.ok)return;
+        const creds=await cr.json(); if(!creds.client_id)return;
         clearInterval(S.pollTimer);
-
-        S.cid = creds.client_id;
-        S.cs  = creds.client_secret;
-
-        const tr = await fetch(RD_OAUTH+'/token',{
-          method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
-          body:new URLSearchParams({client_id:S.cid,client_secret:S.cs,code:devCode,grant_type:'http://oauth.net/grant_type/device/1.0'}).toString()
-        });
-        const td = await tr.json();
-        S.at = td.access_token;
-        S.rt = td.refresh_token || devCode;
-        saveAuth();
+        S.cid=creds.client_id; S.cs=creds.client_secret;
+        const tr=await fetch(RD_OAUTH+'/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+          body:new URLSearchParams({client_id:S.cid,client_secret:S.cs,code:devCode,grant_type:'http://oauth.net/grant_type/device/1.0'}).toString()});
+        const td=await tr.json();
+        S.at=td.access_token; S.rt=td.refresh_token||devCode; saveAuth();
         await finishAuth();
       }catch{}
-    }, interval);
-
-  }catch(e){
-    setStep('start');
-    toast('Auth error: '+e.message,'err');
-  }
+    },interval);
+  }catch(e){setStep('start');toast('Auth error: '+e.message,'err')}
 }
 
 async function finishAuth(){
-  try{
-    const user = await rGet('/user');
-    S.user = user;
-    showApp(user);
-    toast('✅ Connected as '+user.username,'ok');
-    loadLibrary();
-  }catch(e){
-    clearAuth(); setStep('start');
-    toast('Verification failed: '+e.message,'err');
-  }
+  try{const user=await rGet('/user');S.user=user;showApp(user);toast('✅ Connected as '+user.username,'ok');loadLibrary();}
+  catch(e){clearAuth();setStep('start');toast('Verification failed: '+e.message,'err')}
 }
 
 async function connectManualKey(key){
-  S.at=key; S.rt=S.cid=S.cs='';
-  try{
-    const user = await rGet('/user');
-    S.user = user;
-    lss('dmm_at',key);
-    showApp(user);
-    toast('✅ Connected as '+user.username,'ok');
-    loadLibrary();
-  }catch(e){
-    S.at='';
-    toast('Invalid API key: '+e.message,'err');
-  }
+  S.at=key;S.rt=S.cid=S.cs='';
+  try{const user=await rGet('/user');S.user=user;lss('dmm_at',key);showApp(user);toast('✅ Connected as '+user.username,'ok');loadLibrary();}
+  catch(e){S.at='';toast('Invalid API key: '+e.message,'err')}
 }
 
-function setStep(s){
-  ['start','code','manual'].forEach(k=>{
-    document.getElementById('step-'+k).style.display = k===s?'block':'none';
-  });
-}
+function setStep(s){['start','code','manual'].forEach(k=>document.getElementById('step-'+k).style.display=k===s?'block':'none')}
 
-// ── SHOW / HIDE APP ──────────────────────────────────────────────────
+/* ── APP SHOW/HIDE ── */
 function showApp(user){
-  document.getElementById('auth-screen').style.display='none';
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
-  document.getElementById('pg-library').classList.add('show');
-  document.querySelectorAll('.ntab').forEach(t=>t.classList.toggle('on',t.dataset.tab==='library'));
-  const pill = document.getElementById('user-pill');
-  pill.style.display='flex';
-  document.getElementById('user-av').textContent=(user.username||'?')[0].toUpperCase();
-  document.getElementById('user-name').textContent=user.username;
+  document.getElementById('auth-sc').style.display='none';
+  showPage('library');
+  const pill=document.getElementById('user-pill');pill.style.display='flex';
+  document.getElementById('uav').textContent=(user.username||'?')[0].toUpperCase();
+  document.getElementById('uname').textContent=user.username;
+}
+
+function showPage(name){
+  const pages=['library','search','movies','shows'];
+  pages.forEach(p=>{
+    const el=document.getElementById('pg-'+p);
+    if(el) el.classList.toggle('show',p===name);
+  });
+  document.getElementById('pg-detail').classList.toggle('show',name==='detail');
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.toggle('on',t.dataset.tab===name));
+}
+
+function goHome(){
+  if(!S.at)return;
+  showPage('library');
+  loadLibrary();
 }
 
 function logout(){
-  clearInterval(S.pollTimer);
-  clearAuth();
-  document.getElementById('auth-screen').style.display='flex';
+  clearInterval(S.pollTimer);clearAuth();
+  document.getElementById('auth-sc').style.display='flex';
   document.getElementById('user-pill').style.display='none';
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
-  setStep('start');
-  toast('Disconnected.','info');
+  document.getElementById('pg-detail').classList.remove('show');
+  setStep('start');toast('Disconnected.','info');
 }
 
-// ── LIBRARY ──────────────────────────────────────────────────────────
+/* ── LIBRARY ── */
 async function loadLibrary(){
   document.getElementById('lib-content').innerHTML='<div class="spinner"></div>';
   try{
-    const data = await rGet('/torrents?limit=100&page='+S.libPage);
-    S.torrents = data||[];
-    renderLib();
-  }catch(e){
-    document.getElementById('lib-content').innerHTML=`<div class="empty"><div class="empty-i">⚠️</div><div>${esc(e.message)}</div></div>`;
-  }
+    const data=await rGet('/torrents?limit=100&page='+S.libPage);
+    S.torrents=data||[];renderLib();
+  }catch(e){document.getElementById('lib-content').innerHTML=`<div class="empty"><div class="empty-i">⚠️</div><div>${esc(e.message)}</div></div>`}
 }
 
 function renderLib(){
-  const f = S.libFilter.toLowerCase();
-  let list = S.torrents.filter(t=>!f||(t.filename||'').toLowerCase().includes(f));
+  const f=S.libFilter.toLowerCase();
+  let list=S.torrents.filter(t=>!f||(t.filename||'').toLowerCase().includes(f));
   list.sort((a,b)=>{
-    if(S.libSort==='name') return (a.filename||'').localeCompare(b.filename||'');
-    if(S.libSort==='size') return (b.bytes||0)-(a.bytes||0);
-    if(S.libSort==='status') return (a.status||'').localeCompare(b.status||'');
+    if(S.libSort==='name')return(a.filename||'').localeCompare(b.filename||'');
+    if(S.libSort==='size')return(b.bytes||0)-(a.bytes||0);
+    if(S.libSort==='status')return(a.status||'').localeCompare(b.status||'');
     return new Date(b.added)-new Date(a.added);
   });
-
-  const total=S.torrents.length, done=S.torrents.filter(t=>t.status==='downloaded').length,
-        dl=S.torrents.filter(t=>t.status==='downloading').length,
-        sz=S.torrents.reduce((s,t)=>s+(t.bytes||0),0);
-  document.getElementById('lib-stats').innerHTML=[
-    statHtml(total,'Total Torrents'),statHtml(done,'Downloaded'),
-    statHtml(dl,'Downloading'),statHtml(fmtSz(sz),'Total Size')
-  ].join('');
-
-  const dsBtn = document.getElementById('del-sel-btn');
-  dsBtn.style.display = S.libSel.size?'inline-flex':'none';
-  dsBtn.textContent = '🗑 Delete '+S.libSel.size+' selected';
-
-  if(!list.length){
-    document.getElementById('lib-content').innerHTML=`<div class="empty"><div class="empty-i">📭</div><div>No torrents${f?' matching filter':''}.</div></div>`;
-    return;
-  }
-
+  const total=S.torrents.length,done=S.torrents.filter(t=>t.status==='downloaded').length,
+        dl=S.torrents.filter(t=>t.status==='downloading').length,sz=S.torrents.reduce((s,t)=>s+(t.bytes||0),0);
+  document.getElementById('lib-stats').innerHTML=[statH(total,'Total'),statH(done,'Downloaded'),statH(dl,'Downloading'),statH(fmtSz(sz),'Total Size')].join('');
+  const dsb=document.getElementById('del-sel-btn');
+  dsb.style.display=S.libSel.size?'inline-flex':'none';
+  dsb.textContent='🗑 Delete '+S.libSel.size;
+  if(!list.length){document.getElementById('lib-content').innerHTML=`<div class="empty"><div class="empty-i">📭</div><div>No torrents${f?' matching filter':''}.</div></div>`;return}
   document.getElementById('lib-content').innerHTML='<div class="tlist">'+list.map(t=>{
-    const qb=qBadge(t.filename||''), sel=S.libSel.has(t.id), p=t.progress||0;
+    const qb=qBadge(t.filename||''),sel=S.libSel.has(t.id),p=t.progress||0;
     return `<div class="titem${sel?' sel':''}" data-id="${t.id}" onclick="toggleSel('${t.id}')">
-      <div class="tdot" style="background:${sColor(t.status)}" title="${t.status||''}"></div>
+      <div class="tdot" style="background:${sColor(t.status)}"></div>
       <div style="flex:1;min-width:0">
         <div class="tname">${esc(t.filename||t.id)}</div>
-        ${t.status==='downloading'?`<div class="prog"><div class="prog-fill" style="width:${p}%"></div></div><span style="font-size:10px;color:var(--sub)">${p.toFixed(0)}%</span>`:''}
+        ${t.status==='downloading'?`<div class="prog"><div class="prog-f" style="width:${p}%"></div></div><span style="font-size:10px;color:var(--sub)">${p.toFixed(0)}%</span>`:''}
       </div>
       ${qb?`<span class="qtag" style="color:${qb.c}">${qb.l}</span>`:''}
       <div class="tmeta">
@@ -630,49 +593,40 @@ function renderLib(){
         <span style="color:${sColor(t.status)};text-transform:capitalize">${t.status||'—'}</span>
         <span>${fmtDt(t.added)}</span>
       </div>
-      <div class="tact" onclick="event.stopPropagation()">
+      <div onclick="event.stopPropagation()">
         <button class="btn btn-danger btn-xs" onclick="delTorrent('${t.id}')">🗑</button>
       </div>
     </div>`;
   }).join('')+'</div>';
 }
 
-function toggleSel(id){ S.libSel.has(id)?S.libSel.delete(id):S.libSel.add(id); renderLib(); }
-
+function toggleSel(id){S.libSel.has(id)?S.libSel.delete(id):S.libSel.add(id);renderLib()}
 async function delTorrent(id){
-  try{ await rDel('/torrents/delete/'+id); S.torrents=S.torrents.filter(t=>t.id!==id); S.libSel.delete(id); renderLib(); toast('Deleted.','ok'); }
-  catch(e){ toast('Delete failed: '+e.message,'err'); }
+  try{await rDel('/torrents/delete/'+id);S.torrents=S.torrents.filter(t=>t.id!==id);S.libSel.delete(id);renderLib();toast('Deleted.','ok')}
+  catch(e){toast('Delete failed: '+e.message,'err')}
 }
+async function deleteSel(){for(const id of S.libSel)await delTorrent(id);S.libSel.clear()}
 
-async function deleteSel(){
-  for(const id of S.libSel) await delTorrent(id);
-  S.libSel.clear();
-}
-
-// ── SEARCH ────────────────────────────────────────────────────────────
+/* ── SEARCH ── */
 async function doSearch(q){
-  if(!q.trim()) return;
+  if(!q.trim())return;
   document.getElementById('search-content').innerHTML='<div class="spinner"></div>';
   try{
-    const [mr,sr]=await Promise.all([
+    const[mr,sr]=await Promise.all([
       fetch('https://v3-cinemeta.strem.io/catalog/movie/top/search='+encodeURIComponent(q)+'.json').then(r=>r.json()),
       fetch('https://v3-cinemeta.strem.io/catalog/series/top/search='+encodeURIComponent(q)+'.json').then(r=>r.json()),
     ]);
     const results=[...(mr.metas||[]).slice(0,30),...(sr.metas||[]).slice(0,20)];
-    document.getElementById('search-content').innerHTML = results.length
-      ? gridHtml(results)
-      : `<div class="empty"><div class="empty-i">🔍</div><div>No results for "${esc(q)}"</div></div>`;
-  }catch(e){
-    document.getElementById('search-content').innerHTML=`<div class="empty"><div class="empty-i">⚠️</div><div>${esc(e.message)}</div></div>`;
-  }
+    document.getElementById('search-content').innerHTML=results.length
+      ?gridHtml(results)
+      :`<div class="empty"><div class="empty-i">🔍</div><div>No results for "${esc(q)}"</div></div>`;
+  }catch(e){document.getElementById('search-content').innerHTML=`<div class="empty"><div class="empty-i">⚠️</div><div>${esc(e.message)}</div></div>`}
 }
 
-// ── BROWSE ────────────────────────────────────────────────────────────
-const GENRES=[
-  {id:'top',l:'Trending'},{id:'action',l:'Action'},{id:'comedy',l:'Comedy'},
+/* ── BROWSE ── */
+const GENRES=[{id:'top',l:'Trending'},{id:'action',l:'Action'},{id:'comedy',l:'Comedy'},
   {id:'drama',l:'Drama'},{id:'horror',l:'Horror'},{id:'sci-fi',l:'Sci-Fi'},
-  {id:'thriller',l:'Thriller'},{id:'animation',l:'Animation'},{id:'documentary',l:'Documentary'},
-];
+  {id:'thriller',l:'Thriller'},{id:'animation',l:'Animation'},{id:'documentary',l:'Documentary'}];
 const curGenre={movie:'top',tv:'top'};
 
 function initBrowseTabs(type){
@@ -693,18 +647,15 @@ async function loadBrowse(type,genre){
     const d=await fetch(url).then(r=>r.json());
     const items=(d.metas||[]).slice(0,60);
     document.getElementById(cid).innerHTML=items.length?gridHtml(items):'<div class="empty"><div class="empty-i">📭</div><div>No content found.</div></div>';
-  }catch(e){
-    document.getElementById(cid).innerHTML=`<div class="empty"><div class="empty-i">⚠️</div><div>${esc(e.message)}</div></div>`;
-  }
+  }catch(e){document.getElementById(cid).innerHTML=`<div class="empty"><div class="empty-i">⚠️</div><div>${esc(e.message)}</div></div>`}
 }
 
-// ── GRID ─────────────────────────────────────────────────────────────
+/* ── MEDIA GRID ── */
 function gridHtml(items){
   return '<div class="mgrid">'+items.map(m=>{
     const yr=m.year||(m.releaseInfo||'').slice(0,4);
-    // encode item as base64 to safely embed in onclick
     const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(m))));
-    return `<div class="mcard" onclick="openModal('${encoded}')">
+    return `<div class="mcard" onclick="openDetail('${encoded}')">
       ${m.poster?`<img src="${esc(m.poster)}" alt="${esc(m.name)}" loading="lazy">`:'<div class="mpph">🎬</div>'}
       ${m.imdbRating?`<div class="mrating">⭐ ${m.imdbRating}</div>`:''}
       <div class="mbody">
@@ -715,339 +666,581 @@ function gridHtml(items){
   }).join('')+'</div>';
 }
 
-// ── MODAL ─────────────────────────────────────────────────────────────
-async function openModal(encoded){
-  const item = JSON.parse(decodeURIComponent(escape(atob(encoded))));
-  S.trTorrents=[]; S.trAll=false; S.iCache={};
+/* ═══════════════════════════════════════════════
+   DETAIL PAGE
+═══════════════════════════════════════════════ */
+async function openDetail(encoded){
+  const item=JSON.parse(decodeURIComponent(escape(atob(encoded))));
+  S.det=item;
+  S.detType=item.type==='series'?'series':'movie';
+  S.detTorrents=[];S.detICache={};S.detFilter='';S.detActiveChips=new Set();S.detAll=false;S.detSort='size';
+  S.detSeason=1;S.detSeasons=[];
 
-  const imdbId = item.imdb_id||item.id||'';
+  showPage('detail');
+  document.getElementById('det-filter').value='';
+  document.getElementById('det-mag-inp').value='';
 
-  // Backdrop
-  const bd=document.getElementById('modal-bd');
-  const existImg=bd.querySelector('img');
-  if(existImg) existImg.remove();
-  document.getElementById('modal-bd-ph').style.display='block';
-  if(item.background){
+  const imdbId=item.imdb_id||item.id||'';
+
+  // Hero bg
+  const heroEl=document.getElementById('det-hero');
+  const existHeroImg=heroEl.querySelector('img#det-hero-bg');
+  if(existHeroImg)existHeroImg.remove();
+  if(item.background||item.poster){
     const img=document.createElement('img');
-    img.src=item.background; img.alt='';
-    bd.insertBefore(img,bd.firstChild);
-    document.getElementById('modal-bd-ph').style.display='none';
+    img.id='det-hero-bg';img.alt='';
+    img.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;opacity:.35;display:block';
+    img.src=item.background||item.poster;
+    heroEl.insertBefore(img,heroEl.firstChild);
+    document.getElementById('det-hero-ph').style.display='none';
+  }else{
+    document.getElementById('det-hero-ph').style.display='block';
   }
 
   // Poster
-  const pp=document.getElementById('modal-poster-ph'), pi=document.getElementById('modal-poster');
-  if(item.poster){ pi.src=item.poster; pi.style.display='block'; pp.style.display='none'; }
-  else { pi.style.display='none'; pp.style.display='flex'; }
+  const pp=document.getElementById('det-poster-ph'),pi=document.getElementById('det-poster');
+  if(item.poster){pi.src=item.poster;pi.style.display='block';pp.style.display='none';}
+  else{pi.style.display='none';pp.style.display='flex';}
 
-  document.getElementById('modal-title').textContent=item.name||'—';
-  document.getElementById('modal-tagline').textContent='';
-  document.getElementById('modal-overview').textContent=item.description||'';
+  document.getElementById('det-title').textContent=item.name||'—';
+  document.getElementById('det-overview').textContent=item.description||'';
 
-  const chips=[];
-  if(item.year) chips.push(`<span class="chip">${item.year}</span>`);
-  if(item.imdbRating) chips.push(`<span class="chip chip-a">⭐ ${item.imdbRating}</span>`);
-  if(item.runtime) chips.push(`<span class="chip">${esc(item.runtime)}</span>`);
-  (item.genres||[]).slice(0,3).forEach(g=>chips.push(`<span class="chip">${esc(g)}</span>`));
-  if(imdbId) chips.push(`<a class="chip" style="color:#f5c518;text-decoration:none" href="https://www.imdb.com/title/${imdbId}" target="_blank" onclick="event.stopPropagation()">IMDb ↗</a>`);
-  document.getElementById('modal-chips').innerHTML=chips.join('');
+  // Meta row
+  const meta=[];
+  if(item.imdbRating)meta.push(`<span class="det-badge det-badge-warn">⭐ ${item.imdbRating}</span>`);
+  if(item.year)meta.push(`<span class="det-badge">${item.year}</span>`);
+  if(item.runtime)meta.push(`<span class="det-badge">${esc(item.runtime)}</span>`);
+  (item.genres||[]).slice(0,3).forEach(g=>meta.push(`<span class="det-badge">${esc(g)}</span>`));
+  if(imdbId)meta.push(`<a href="https://www.imdb.com/title/${imdbId}" target="_blank" style="color:#f5c518;font-size:11px;text-decoration:none" onclick="event.stopPropagation()">IMDb ↗</a>`);
+  document.getElementById('det-meta-row').innerHTML=meta.join('');
 
-  document.getElementById('tr-list').innerHTML='<div class="spinner"></div>';
-  document.getElementById('tr-count').textContent='';
-  document.getElementById('tr-more-wrap').style.display='none';
-  document.getElementById('mag-inp').value='';
+  document.getElementById('det-grid-wrap').innerHTML='<div class="spinner"></div>';
+  document.getElementById('det-chips').innerHTML='';
+  document.getElementById('det-count-lbl').textContent='';
+  document.getElementById('det-seasons-wrap').style.display='none';
+  document.getElementById('det-status-txt').textContent='Loading…';
+  document.getElementById('det-sp').style.display='inline-flex';
 
-  document.getElementById('modal-bg').classList.add('show');
-  document.body.style.overflow='hidden';
+  // Stremio link
+  document.getElementById('act-stremio').onclick=()=>{
+    const url=S.detType==='series'
+      ?`https://www.strem.io/#/detail/series/${imdbId}`
+      :`https://www.strem.io/#/detail/movie/${imdbId}`;
+    window.open(url,'_blank');
+  };
 
-  // Enrich metadata
+  // Enrich metadata from Cinemeta
   if(imdbId){
-    const type=item.type==='series'?'series':'movie';
-    fetch(`https://v3-cinemeta.strem.io/meta/${type}/${imdbId}.json`)
+    fetch(`https://v3-cinemeta.strem.io/meta/${S.detType}/${imdbId}.json`)
       .then(r=>r.json()).then(d=>{
         const m=d.meta||{};
-        if(m.background&&!item.background){
-          const img=document.createElement('img');
-          img.src=m.background; img.alt='';
-          document.getElementById('modal-bd').insertBefore(img,document.getElementById('modal-bd').firstChild);
-          document.getElementById('modal-bd-ph').style.display='none';
+        if(m.background){
+          const old=heroEl.querySelector('img#det-hero-bg');
+          if(old)old.src=m.background;
+          else{
+            const img=document.createElement('img');
+            img.id='det-hero-bg';img.alt='';
+            img.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;opacity:.35;display:block';
+            img.src=m.background;heroEl.insertBefore(img,heroEl.firstChild);
+            document.getElementById('det-hero-ph').style.display='none';
+          }
         }
-        if(m.tagline) document.getElementById('modal-tagline').textContent=m.tagline;
-        if(m.description) document.getElementById('modal-overview').textContent=m.description;
+        if(m.description)document.getElementById('det-overview').textContent=m.description;
+        if(m.runtime)document.getElementById('det-meta-row').innerHTML=
+          document.getElementById('det-meta-row').innerHTML; // no-op, already set
+
+        // Seasons for TV
+        if(S.detType==='series'&&m.videos&&m.videos.length){
+          const seasonNums=[...new Set(m.videos.map(v=>v.season).filter(s=>s>0))].sort((a,b)=>b-a);
+          if(seasonNums.length){
+            S.detSeasons=seasonNums;
+            S.detSeason=seasonNums[0];
+            renderSeasonTabs();
+          }
+        }
+        // Status badge
+        if(m.status){
+          const isAiring=m.status.toLowerCase().includes('airing')||m.status.toLowerCase().includes('continuing')||m.status.toLowerCase()==='returning series';
+          const badge=`<span class="det-badge ${isAiring?'det-badge-ok':'det-badge-warn'}">${esc(m.status)}</span>`;
+          // prepend to meta row
+          document.getElementById('det-meta-row').insertAdjacentHTML('afterbegin',badge);
+        }
+        if(m.lastAired||m.lastAiredEpisode){
+          const txt=m.lastAiredEpisode?`Last aired: ${esc(m.lastAiredEpisode)}`:(m.lastAired?`Last aired: ${fmtDt(m.lastAired)}`:'');
+          if(txt){
+            const span=document.createElement('span');
+            span.className='det-badge';span.style.color='var(--sub)';span.textContent=txt;
+            document.getElementById('det-meta-row').appendChild(span);
+          }
+        }
       }).catch(()=>{});
   }
 
-  // Fetch torrents from multiple sources in parallel
-  document.getElementById('tr-list').innerHTML='<div class="spinner"></div>';
-  if(imdbId){
-    const type = (item.type==='series')?'series':'movie';
-    const allTorrents = [];
-    const seen = new Set();
+  // Fetch torrents
+  await fetchDetailTorrents(imdbId, S.detSeason);
+}
 
-    function parseTorrentioStreams(streams, src){
-      src = src||'Torrentio';
-      return (streams||[]).flatMap(s=>{
-        const hash = ((s.infoHash || (s.behaviorHints&&s.behaviorHints.infoHash) || '')).toLowerCase();
-        if(!hash) return [];
-        const combined = [(s.name||''),(s.title||''),(s.description||'')].join('\n');
-        const lines = combined.split('\n').filter(function(l){return l.trim()});
-        var filename = '';
-        for(var i=0;i<lines.length;i++){
-          var l=lines[i].trim();
-          if(!/^[\u{1F465}\u{1F4BE}\u2699\uFE0F\U0001F512]/.test(l) && l.length > filename.length) filename=l;
-        }
-        filename = filename.replace(/^\[.*?\]\s*/,'').trim()||hash;
-        let size=0;
-        const gbm=combined.match(/([\d.]+)\s*GB/i), mbm=combined.match(/([\d.]+)\s*MB/i);
-        if(gbm) size=parseFloat(gbm[1])*1e9;
-        else if(mbm) size=parseFloat(mbm[1])*1e6;
-        const seedm=combined.match(/\u{1F465}\s*(\d+)/u);
-        const seeders=seedm?parseInt(seedm[1]):null;
-        return [{hash:hash, filename:filename, size:size, seeders:seeders, source:src}];
-      });
-    }
+function renderSeasonTabs(){
+  const wrap=document.getElementById('det-seasons-wrap');
+  if(!S.detSeasons.length){wrap.style.display='none';return}
+  wrap.style.display='flex';
+  wrap.innerHTML=S.detSeasons.map(n=>
+    `<button class="sn-tab${n===S.detSeason?' on':''}" data-sn="${n}" onclick="selectSeason(${n})">Season ${n}</button>`
+  ).join('');
+}
 
-    function addTorrents(list){
-      for(const t of list){
-        if(!t.hash||seen.has(t.hash)) continue;
-        seen.add(t.hash);
-        allTorrents.push(t);
+function selectSeason(n){
+  S.detSeason=n;
+  document.querySelectorAll('.sn-tab').forEach(b=>b.classList.toggle('on',+b.dataset.sn===n));
+  S.detTorrents=[];S.detICache={};S.detFilter='';S.detActiveChips=new Set();
+  document.getElementById('det-filter').value='';
+  document.getElementById('det-grid-wrap').innerHTML='<div class="spinner"></div>';
+  const imdbId=S.det?.imdb_id||S.det?.id||'';
+  fetchDetailTorrents(imdbId, n);
+}
+
+async function fetchDetailTorrents(imdbId, season){
+  if(!imdbId)return;
+  S.detLoading=true;
+  S.detLoadTime=Date.now();
+  document.getElementById('det-sp').style.display='inline-flex';
+  document.getElementById('det-status-txt').textContent='Fetching torrents…';
+
+  const allTorrents=[], seen=new Set();
+  const type=S.detType;
+
+  function parseTorrentioStreams(streams, src){
+    return (streams||[]).flatMap(s=>{
+      const hash=((s.infoHash||(s.behaviorHints&&s.behaviorHints.infoHash)||'')).toLowerCase();
+      if(!hash)return[];
+      const combined=[(s.name||''),(s.title||''),(s.description||'')].join('\n');
+      const lines=combined.split('\n').filter(l=>l.trim());
+      let filename='';
+      for(const l of lines){
+        const t=l.trim();
+        // Skip emoji metadata lines
+        if(/^[\u{1F465}\u{1F4BE}\u2699\uFE0F\u{1F512}]/u.test(t))continue;
+        if(t.length>filename.length)filename=t;
       }
-    }
-
-    // Source 1: Torrentio (CORS-enabled Stremio addon)
-    const torrentioFetch = (async()=>{
-      try{
-        const url = type==='movie'
-          ? `https://torrentio.strem.fun/sort=qualitysize/stream/movie/${imdbId}.json`
-          : `https://torrentio.strem.fun/sort=qualitysize/stream/series/${imdbId}:1:1.json`;
-        const d = await fetch(url).then(r=>r.json());
-        addTorrents(parseTorrentioStreams(d.streams,'Torrentio'));
-      }catch(e){ console.warn('Torrentio failed:',e.message); }
-    })();
-
-    // Source 2: MediaFusion (also CORS-enabled)
-    const mediaFusionFetch = (async()=>{
-      try{
-        const url = type==='movie'
-          ? `https://mediafusion.elfhosted.com/stream/movie/${imdbId}.json`
-          : `https://mediafusion.elfhosted.com/stream/series/${imdbId}:1:1.json`;
-        const d = await fetch(url).then(r=>r.json());
-        addTorrents(parseTorrentioStreams(d.streams,'MediaFusion'));
-      }catch(e){ console.warn('MediaFusion failed:',e.message); }
-    })();
-
-    // Source 3: Stremio's own stream addon (Cinemeta-linked)
-    const stremioFetch = (async()=>{
-      try{
-        const url = type==='movie'
-          ? `https://stremio-jackett.elfhosted.com/stream/movie/${imdbId}.json`
-          : `https://stremio-jackett.elfhosted.com/stream/series/${imdbId}:1:1.json`;
-        const d = await fetch(url).then(r=>r.json());
-        addTorrents(parseTorrentioStreams(d.streams,'Jackett'));
-      }catch(e){ console.warn('stremio-jackett failed:',e.message); }
-    })();
-
-    // Show results as each source comes in
-    await torrentioFetch;
-    S.trTorrents = [...allTorrents];
-    renderTorrents();
-
-    // Then add results from remaining sources
-    await Promise.allSettled([mediaFusionFetch, stremioFetch]);
-    S.trTorrents = [...allTorrents];
+      filename=filename.replace(/^\[.*?\]\s*/,'').trim()||hash;
+      let size=0;
+      const gbm=combined.match(/([\d.]+)\s*GB/i),mbm=combined.match(/([\d.]+)\s*MB/i);
+      if(gbm)size=parseFloat(gbm[1])*1e9;else if(mbm)size=parseFloat(mbm[1])*1e6;
+      const seedm=combined.match(/\u{1F465}\s*(\d+)/u);
+      const seeders=seedm?parseInt(seedm[1]):null;
+      return[{hash,filename,size,seeders,source:src}];
+    });
   }
 
-  // Instant cache check against Real-Debrid
-  if(S.trTorrents.length){
-    const hashes=S.trTorrents.slice(0,100).map(t=>t.hash).filter(Boolean);
+  function addTorrents(list){
+    for(const t of list){if(!t.hash||seen.has(t.hash))continue;seen.add(t.hash);allTorrents.push(t)}
+  }
+
+  // Build season-aware URL for TV
+  const epId=type==='series'?`${imdbId}:${season}:1`:imdbId;
+  const streamType=type==='series'?'series':'movie';
+
+  const sources=[
+    {url:`https://torrentio.strem.fun/sort=qualitysize/stream/${streamType}/${epId}.json`,src:'Torrentio'},
+    {url:`https://mediafusion.elfhosted.com/stream/${streamType}/${epId}.json`,src:'MediaFusion'},
+  ];
+
+  // Fetch first source and show immediately
+  try{
+    const d=await fetch(sources[0].url).then(r=>r.json());
+    addTorrents(parseTorrentioStreams(d.streams,sources[0].src));
+  }catch{}
+
+  S.detTorrents=[...allTorrents];
+  buildQuickChips();
+  renderDetailGrid();
+
+  // Fetch remaining sources in parallel
+  const remaining=sources.slice(1).map(({url,src})=>
+    fetch(url).then(r=>r.json()).then(d=>addTorrents(parseTorrentioStreams(d.streams,src))).catch(()=>{})
+  );
+  await Promise.allSettled(remaining);
+  S.detTorrents=[...allTorrents];
+
+  // RD instant cache check
+  if(S.detTorrents.length){
+    const hashes=S.detTorrents.slice(0,100).map(t=>t.hash).filter(Boolean);
     if(hashes.length){
       try{
         const rd=await rGet('/torrents/instantAvailability/'+hashes.join('/'));
-        for(const [h,v] of Object.entries(rd||{}))
-          S.iCache[h.toLowerCase()]=!!(v?.rd&&Object.keys(v.rd).length>0);
+        for(const[h,v]of Object.entries(rd||{}))
+          S.detICache[h.toLowerCase()]=!!(v?.rd&&Object.keys(v.rd).length>0);
       }catch{}
     }
   }
 
-  renderTorrents();
+  S.detLoading=false;
+  const elapsed=((Date.now()-S.detLoadTime)/1000).toFixed(0);
+  document.getElementById('det-status-txt').textContent=`${S.detTorrents.length} items · ${elapsed}s ago`;
+  document.getElementById('det-sp').style.display='none';
+
+  buildQuickChips();
+  renderDetailGrid();
 }
 
-function renderTorrents(){
-  const sorted=[...S.trTorrents].sort((a,b)=>{
-    if(S.trSort==='name') return (a.filename||a.name||'').localeCompare(b.filename||b.name||'');
-    if(S.trSort==='seeders') return (b.seeders||0)-(a.seeders||0);
-    return (b.size||b.bytes||0)-(a.size||a.bytes||0);
+/* ── QUICK FILTER CHIPS ── */
+function buildQuickChips(){
+  const torrents=S.detTorrents;
+  if(!torrents.length){document.getElementById('det-chips').innerHTML='';return}
+
+  // Extract keyword suggestions from filenames
+  const words=new Map();
+  const showName=(S.det?.name||'').toLowerCase().split(/\s+/).filter(w=>w.length>1);
+  for(const t of torrents){
+    const fn=(t.filename||'').toLowerCase();
+    // Common keywords: show name words, quality, s0x
+    for(const w of showName){
+      if(fn.includes(w)){const k=w;words.set(k,(words.get(k)||0)+1)}
+    }
+  }
+
+  // Built-in type chips
+  const typeChips=[
+    {id:'Single',label:'Single',style:''},
+    {id:'Incomplete',label:'Incomplete',style:'on-purple'},
+    {id:'Complete',label:'Complete',style:'on-green'},
+    {id:'Extras',label:'With extras',style:''},
+    {id:'4K',label:'4K',style:''},
+    {id:'1080p',label:'1080p',style:''},
+    {id:'720p',label:'720p',style:''},
+    {id:'REMUX',label:'REMUX',style:''},
+  ];
+
+  // Include only chips that match at least one torrent
+  const available=typeChips.filter(c=>{
+    return torrents.some(t=>{
+      const fn=(t.filename||'').toUpperCase();
+      if(c.id==='Single')return !fn.match(/COMPLETE|SEASON|S\d{2}E\d{2}.*S\d{2}E\d{2}/)||fn.match(/S\d{2}E\d{2}[^E]/);
+      if(c.id==='Incomplete')return fn.includes('INCOMPLETE');
+      if(c.id==='Complete')return fn.includes('COMPLETE')||fn.match(/\(\d+\/\d+\)/);
+      if(c.id==='Extras')return fn.includes('EXTRA')||fn.includes('BONUS')||fn.includes('SPECIAL');
+      if(c.id==='4K')return fn.includes('2160')||fn.includes('4K')||fn.includes('UHD');
+      if(c.id==='1080p')return fn.includes('1080');
+      if(c.id==='720p')return fn.includes('720');
+      if(c.id==='REMUX')return fn.includes('REMUX');
+      return false;
+    });
   });
-  document.getElementById('tr-count').textContent=sorted.length+' results';
-  if(!sorted.length){
-    document.getElementById('tr-list').innerHTML='<div class="empty" style="padding:20px 0"><div class="empty-i">🔍</div><div>No torrents found from Torrentio or MediaFusion.<br><span style="font-size:11px">Try adding a magnet link directly below.</span></div></div>';
+
+  // Word chips from show name
+  const wordChips=[...words.entries()]
+    .filter(([w,n])=>n>1&&w.length>2&&!['the','and','of'].includes(w))
+    .sort((a,b)=>b[1]-a[1]).slice(0,4)
+    .map(([w])=>({id:w,label:w,style:''}));
+
+  const allChips=[...wordChips,...available];
+
+  document.getElementById('det-chips').innerHTML=allChips.map(c=>{
+    const on=S.detActiveChips.has(c.id);
+    const cls=on?(c.style||'on'):'';
+    return `<button class="qchip${cls?' '+cls:''}" data-chip="${esc(c.id)}">${esc(c.label)}</button>`;
+  }).join('');
+}
+
+/* ── DETAIL GRID RENDER ── */
+function getFilteredTorrents(){
+  let list=[...S.detTorrents];
+
+  // Text / regex filter
+  const f=S.detFilter.trim();
+  if(f){
+    try{
+      const re=new RegExp(f,'i');
+      list=list.filter(t=>re.test(t.filename||''));
+    }catch{
+      list=list.filter(t=>(t.filename||'').toLowerCase().includes(f.toLowerCase()));
+    }
+  }
+
+  // Active chips
+  for(const chip of S.detActiveChips){
+    list=list.filter(t=>{
+      const fn=(t.filename||'').toUpperCase();
+      if(chip==='Single')return !fn.match(/COMPLETE/)&&!fn.match(/S\d{2}E\d{2}.*S\d{2}E\d{2}/);
+      if(chip==='Incomplete')return fn.includes('INCOMPLETE');
+      if(chip==='Complete')return fn.includes('COMPLETE')||fn.match(/\(\d+\/\d+\)/);
+      if(chip==='Extras')return fn.includes('EXTRA')||fn.includes('BONUS')||fn.includes('SPECIAL');
+      if(chip==='4K')return fn.includes('2160')||fn.includes('4K')||fn.includes('UHD');
+      if(chip==='1080p')return fn.includes('1080');
+      if(chip==='720p')return fn.includes('720');
+      if(chip==='REMUX')return fn.includes('REMUX');
+      return (t.filename||'').toLowerCase().includes(chip.toLowerCase());
+    });
+  }
+
+  // Sort
+  list.sort((a,b)=>{
+    if(S.detSort==='name')return(a.filename||'').localeCompare(b.filename||'');
+    if(S.detSort==='seeders')return(b.seeders||0)-(a.seeders||0);
+    return(b.size||0)-(a.size||0);
+  });
+
+  return list;
+}
+
+function renderDetailGrid(){
+  const all=getFilteredTorrents();
+  const total=S.detTorrents.length;
+  document.getElementById('det-count-lbl').textContent=`${all.length}/${total}`;
+
+  if(!all.length){
+    document.getElementById('det-grid-wrap').innerHTML=
+      `<div class="empty"><div class="empty-i">🔍</div><div>${S.detTorrents.length?'No torrents match the filter.':'No torrents found — try a magnet link below.'}</div></div>`;
     return;
   }
-  const show=S.trAll?sorted:sorted.slice(0,20);
-  document.getElementById('tr-list').innerHTML='<div class="tresults">'+show.map((t,i)=>{
-    const hash=(t.hash||'').toLowerCase(), instant=S.iCache[hash];
-    const qb=qBadge(t.filename||t.name||'');
-    return `<div class="tritem">
-      <div class="trname">${esc(t.filename||t.name||t.hash||'—')}</div>
-      <div class="trmeta">
-        ${qb?`<span style="color:${qb.c};font-weight:700;font-size:10px">${qb.l}</span>`:''}
-        <span>${fmtSz(t.size||t.bytes)}</span>
-        ${t.seeders!=null?`<span>🌱 ${t.seeders}</span>`:''}
-        ${instant?'<span class="ibadge">⚡ Cached</span>':''}
-        ${t.source?`<span style="font-size:9px;color:var(--mut);border:1px solid var(--bdr);padding:1px 5px;border-radius:3px">${esc(t.source)}</span>`:''}
+
+  const show=S.detAll?all:all.slice(0,50);
+
+  document.getElementById('det-grid-wrap').innerHTML='<div class="tgrid">'+show.map(t=>{
+    const hash=(t.hash||'').toLowerCase();
+    const instant=S.detICache[hash];
+    const qb=qBadge(t.filename||'');
+    const fn=(t.filename||'').toUpperCase();
+
+    // Classify folder type
+    let ftype='single',ftypeLabel='Single',ftypeCls='ftype-single';
+    const epMatch=fn.match(/S\d{2}E\d{2}/g);
+    const epCount=epMatch?epMatch.length:0;
+    const totMatch=(t.filename||'').match(/\((\d+)\/(\d+)\)/);
+    const hasComplete=fn.includes('COMPLETE');
+    if(hasComplete||(totMatch&&totMatch[1]===totMatch[2])){ftype='complete';ftypeLabel=`Complete (${totMatch?totMatch[1]+'/'+totMatch[2]:'Full'})`;ftypeCls='ftype-complete'}
+    else if(fn.includes('INCOMPLETE')||(totMatch&&totMatch[1]!==totMatch[2])){ftype='incomplete';ftypeLabel=`Incomplete (${totMatch?totMatch[1]+'/'+totMatch[2]:'?'})`;ftypeCls='ftype-incomplete'}
+    else if(epCount>1){ftype='complete';ftypeLabel=`Multi (${epCount} eps)`;ftypeCls='ftype-complete'}
+    else if(fn.includes('EXTRA')||fn.includes('BONUS')||fn.includes('SPECIAL')){ftypeLabel='Extras';ftypeCls='ftype-extras'}
+
+    const totalSz=fmtSz(t.size);
+    // Median is same as total for single files; for packs we can't know without file listing
+    const medSz=ftype==='single'||ftype==='extras'?totalSz:'~'+fmtSz(t.size/(Math.max(epCount,1)));
+
+    return `<div class="tcard">
+      <div class="tcard-title">${esc(t.filename||t.hash||'—')}</div>
+      <div class="tcard-folder">
+        <span class="ftype ${ftypeCls}">${ftypeLabel}</span>
+        ${qb?`<span class="qbadge" style="color:${qb.c}">${qb.l}</span>`:''}
+        ${instant?'<span class="qbadge" style="color:#4ade80;border-color:#4ade80">⚡ Cached</span>':''}
       </div>
-      <button class="btn btn-pri btn-xs" data-hash="${esc(t.hash)}" data-name="${esc(t.filename||t.name||'')}" onclick="addToRD(this)">
-        ${instant?'⚡ Add':'+ Add'}
-      </button>
+      <div class="tcard-sizes">
+        <span>Total: <b>${totalSz}</b></span>
+        ${ftype!=='single'?`<span>Median: <b>${medSz}</b></span>`:''}
+        ${t.seeders!=null?`<span>🌱 <b>${t.seeders}</b></span>`:''}
+      </div>
+      <div class="tcard-btns">
+        <button class="btn btn-ok" data-hash="${esc(t.hash)}" data-name="${esc(t.filename||'')}" onclick="addToRD(this)">
+          ${instant?'⚡ Instant RD':'+ Add to RD'}
+        </button>
+        <button class="btn btn-ghost" onclick="copyHash('${esc(t.hash)}')">⧉ Copy</button>
+      </div>
     </div>`;
-  }).join('')+'</div>';
-
-  const mw=document.getElementById('tr-more-wrap');
-  if(sorted.length>20&&!S.trAll){
-    mw.style.display='block';
-    document.getElementById('tr-more-btn').textContent='Show all '+sorted.length+' torrents';
-  } else { mw.style.display='none'; }
+  }).join('')+'</div>'
+  +(all.length>50&&!S.detAll?`<div style="text-align:center;margin-top:14px"><button class="btn btn-ghost btn-sm" onclick="detShowAll()">Show all ${all.length} torrents</button></div>`:'');
 }
 
-function closeModal(){
-  document.getElementById('modal-bg').classList.remove('show');
-  document.body.style.overflow='';
-}
+function detShowAll(){S.detAll=true;renderDetailGrid()}
 
-// ── ADD TO RD ────────────────────────────────────────────────────────
+/* ── ACTION BUTTONS ── */
+document.getElementById('act-check-rd').addEventListener('click',async()=>{
+  if(!S.detTorrents.length)return;
+  toast('Checking cache…','info');
+  const hashes=S.detTorrents.map(t=>t.hash).filter(Boolean);
+  try{
+    const rd=await rGet('/torrents/instantAvailability/'+hashes.join('/'));
+    let cached=0;
+    for(const[h,v]of Object.entries(rd||{})){
+      const is=!!(v?.rd&&Object.keys(v.rd).length>0);
+      S.detICache[h.toLowerCase()]=is;
+      if(is)cached++;
+    }
+    toast(`✅ ${cached} cached out of ${hashes.length}`,'ok');
+    renderDetailGrid();
+  }catch(e){toast('Check failed: '+e.message,'err')}
+});
+
+document.getElementById('act-instant-season').addEventListener('click',async()=>{
+  // Add first fully cached season pack found
+  const cached=S.detTorrents.filter(t=>{
+    const fn=(t.filename||'').toUpperCase();
+    return S.detICache[t.hash]&&(fn.includes('COMPLETE')||fn.includes('SEASON'));
+  });
+  if(!cached.length){toast('No cached season packs found — try Check RD first.','err');return}
+  const btn=document.getElementById('act-instant-season');
+  btn.disabled=true;
+  try{
+    const r=await rPost('/torrents/addMagnet',{magnet:'magnet:?xt=urn:btih:'+cached[0].hash});
+    if(r?.id){await rPost('/torrents/selectFiles/'+r.id,{files:'all'});toast('✅ Season pack added!','ok')}
+  }catch(e){toast('Failed: '+e.message,'err')}
+  finally{btn.disabled=false}
+});
+
+document.getElementById('act-instant-ep').addEventListener('click',async()=>{
+  // Add first cached single episode match for current season
+  const sn=String(S.detSeason).padStart(2,'0');
+  const cached=S.detTorrents.filter(t=>S.detICache[t.hash]&&(t.filename||'').toUpperCase().includes('S'+sn));
+  if(!cached.length){toast('No cached episodes found for Season '+S.detSeason+' — try Check RD first.','err');return}
+  const btn=document.getElementById('act-instant-ep');btn.disabled=true;
+  let added=0;
+  for(const t of cached.slice(0,20)){
+    try{
+      const r=await rPost('/torrents/addMagnet',{magnet:'magnet:?xt=urn:btih:'+t.hash});
+      if(r?.id){await rPost('/torrents/selectFiles/'+r.id,{files:'all'});added++}
+    }catch{}
+  }
+  toast(added?`✅ Added ${added} episode torrents!`:'No episodes added.', added?'ok':'err');
+  btn.disabled=false;
+});
+
+/* ── ADD TO RD ── */
 async function addToRD(btn){
-  const hash=btn.dataset.hash, name=btn.dataset.name;
-  if(!hash){ toast('No hash.','err'); return; }
+  const hash=btn.dataset.hash,name=btn.dataset.name;
+  if(!hash){toast('No hash.','err');return}
   const orig=btn.innerHTML;
-  btn.innerHTML='<div class="spinner-sm"></div>'; btn.disabled=true;
+  btn.innerHTML='<div class="sp-sm" style="width:12px;height:12px;border-width:1.5px"></div>';btn.disabled=true;
   try{
     const r=await rPost('/torrents/addMagnet',{magnet:'magnet:?xt=urn:btih:'+hash});
     if(r?.id){
       await rPost('/torrents/selectFiles/'+r.id,{files:'all'});
-      toast('✅ Added: '+(name||hash).slice(0,55),'ok');
-      btn.innerHTML='✓ Added'; btn.style.cssText='background:rgba(34,197,94,.2);color:#4ade80';
+      toast('✅ '+(name||hash).slice(0,55),'ok');
+      btn.innerHTML='✓ Added';btn.style.cssText='background:rgba(34,197,94,.2);color:#4ade80;border-color:rgba(34,197,94,.3)';
     }
-  }catch(e){ toast('Failed: '+e.message,'err'); btn.innerHTML=orig; btn.disabled=false; }
+  }catch(e){toast('Failed: '+e.message,'err');btn.innerHTML=orig;btn.disabled=false}
 }
 
-async function addMagnet(){
-  let v=document.getElementById('mag-inp').value.trim();
-  if(!v) return;
-  if(!v.startsWith('magnet:')&&/^[0-9a-f]{40,64}$/i.test(v)) v='magnet:?xt=urn:btih:'+v;
-  const btn=document.getElementById('mag-add-btn'), orig=btn.innerHTML;
-  btn.innerHTML='<div class="spinner-sm"></div>'; btn.disabled=true;
+function copyHash(hash){
+  navigator.clipboard.writeText(hash).then(()=>toast('Hash copied!','info')).catch(()=>{});
+}
+
+async function addMagnetDirect(val){
+  val=val.trim();if(!val)return;
+  let magnet=val;
+  if(!val.startsWith('magnet:')&&/^[0-9a-f]{40,64}$/i.test(val))magnet='magnet:?xt=urn:btih:'+val;
+  const btn=document.getElementById('det-mag-btn'),orig=btn.innerHTML;
+  btn.innerHTML='<div class="sp-sm" style="width:12px;height:12px;border-width:1.5px"></div>';btn.disabled=true;
   try{
-    const r=await rPost('/torrents/addMagnet',{magnet:v});
-    if(r?.id){ await rPost('/torrents/selectFiles/'+r.id,{files:'all'}); toast('✅ Added to Real-Debrid!','ok'); document.getElementById('mag-inp').value=''; }
-  }catch(e){ toast('Failed: '+e.message,'err'); }
-  finally{ btn.innerHTML=orig; btn.disabled=false; }
+    const r=await rPost('/torrents/addMagnet',{magnet});
+    if(r?.id){await rPost('/torrents/selectFiles/'+r.id,{files:'all'});toast('✅ Added to Real-Debrid!','ok');document.getElementById('det-mag-inp').value=''}
+  }catch(e){toast('Failed: '+e.message,'err')}
+  finally{btn.innerHTML=orig;btn.disabled=false}
 }
 
-// ── UTILS ─────────────────────────────────────────────────────────────
-function fmtSz(b){ if(!b) return '—'; const g=b/1e9; return g>=1?g.toFixed(2)+' GB':(b/1e6).toFixed(0)+' MB'; }
-function fmtDt(d){ if(!d) return '—'; return new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}); }
-function sColor(s){ return({downloaded:'#4ade80',downloading:'#60a5fa',error:'#f87171',magnet_error:'#f87171',waiting_files_selection:'#fbbf24',queued:'#a78bfa',compressing:'#fb923c',uploading:'#34d399'})[s]||'#4d6a8a'; }
+/* ── UTILS ── */
+function fmtSz(b){if(!b)return'—';const g=b/1e9;return g>=1?g.toFixed(2)+' GB':(b/1e6).toFixed(0)+' MB'}
+function fmtDt(d){if(!d)return'—';return new Date(d).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}
+function sColor(s){return{downloaded:'#4ade80',downloading:'#60a5fa',error:'#f87171',magnet_error:'#f87171',waiting_files_selection:'#fbbf24',queued:'#a78bfa',compressing:'#fb923c',uploading:'#34d399'}[s]||'#4d6a8a'}
 function qBadge(n){
   const u=(n||'').toUpperCase();
-  if(u.includes('2160')||u.includes('4K')||u.includes('UHD')) return{l:'4K',c:'#f59e0b'};
-  if(u.includes('1080')) return{l:'1080p',c:'#60a5fa'};
-  if(u.includes('720'))  return{l:'720p',c:'#a78bfa'};
-  if(u.includes('REMUX')) return{l:'REMUX',c:'#f472b6'};
-  if(u.includes('BLURAY')||u.includes('BLU-RAY')) return{l:'BluRay',c:'#22d3ee'};
+  if(u.includes('2160')||u.includes('4K')||u.includes('UHD'))return{l:'4K',c:'#f59e0b'};
+  if(u.includes('1080'))return{l:'1080p',c:'#60a5fa'};
+  if(u.includes('720'))return{l:'720p',c:'#a78bfa'};
+  if(u.includes('REMUX'))return{l:'REMUX',c:'#f472b6'};
+  if(u.includes('BLURAY')||u.includes('BLU-RAY'))return{l:'BluRay',c:'#22d3ee'};
   return null;
 }
-function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-function statHtml(v,l){ return `<div class="stat"><div class="stat-v">${v}</div><div class="stat-l">${l}</div></div>`; }
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function statH(v,l){return`<div class="stat"><div class="stat-v">${v}</div><div class="stat-l">${l}</div></div>`}
 
-// ── TOAST ─────────────────────────────────────────────────────────────
+/* ── TOAST ── */
 let tid=0;
 function toast(msg,type='info'){
   const el=document.createElement('div');
   el.className='toast t-'+(type==='ok'?'ok':type==='err'?'err':'info');
   el.textContent=msg;
   document.getElementById('toasts').appendChild(el);
-  setTimeout(()=>el.remove(),3600);
+  setTimeout(()=>el.remove(),3800);
 }
 
-// ── WIRING ────────────────────────────────────────────────────────────
+/* ── WIRING ── */
 document.addEventListener('DOMContentLoaded',()=>{
 
   // Auth
-  document.getElementById('auth-start-btn').addEventListener('click', startDeviceAuth);
+  document.getElementById('auth-start-btn').addEventListener('click',startDeviceAuth);
   document.getElementById('show-manual-btn').addEventListener('click',()=>setStep('manual'));
   document.getElementById('back-btn').addEventListener('click',()=>setStep('start'));
-  document.getElementById('cancel-auth-btn').addEventListener('click',()=>{ clearInterval(S.pollTimer); setStep('start'); });
-  document.getElementById('manual-connect-btn').addEventListener('click',()=>{
-    const k=document.getElementById('manual-key-inp').value.trim();
-    if(k) connectManualKey(k);
-  });
-  document.getElementById('manual-key-inp').addEventListener('keydown',e=>{ if(e.key==='Enter') document.getElementById('manual-connect-btn').click(); });
-  document.getElementById('disconnect-btn').addEventListener('click', logout);
+  document.getElementById('cancel-auth-btn').addEventListener('click',()=>{clearInterval(S.pollTimer);setStep('start')});
+  document.getElementById('mk-conn-btn').addEventListener('click',()=>{const k=document.getElementById('mk-inp').value.trim();if(k)connectManualKey(k)});
+  document.getElementById('mk-inp').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('mk-conn-btn').click()});
+  document.getElementById('dconn-btn').addEventListener('click',logout);
 
-  // Nav
+  // Nav tabs
   document.querySelectorAll('.ntab').forEach(btn=>{
     btn.addEventListener('click',()=>{
-      if(!S.at) return;
+      if(!S.at)return;
       const tab=btn.dataset.tab;
-      document.querySelectorAll('.ntab').forEach(b=>b.classList.toggle('on',b===btn));
-      document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
-      document.getElementById('pg-'+tab).classList.add('show');
-      if(tab==='library') loadLibrary();
-      if(tab==='movies'){ initBrowseTabs('movie'); loadBrowse('movie',curGenre.movie); }
-      if(tab==='shows'){ initBrowseTabs('tv'); loadBrowse('tv',curGenre.tv); }
+      showPage(tab);
+      if(tab==='library')loadLibrary();
+      if(tab==='movies'){initBrowseTabs('movie');loadBrowse('movie',curGenre.movie)}
+      if(tab==='shows'){initBrowseTabs('tv');loadBrowse('tv',curGenre.tv)}
     });
   });
 
-  // Library controls
-  document.getElementById('lib-filter').addEventListener('input',e=>{ S.libFilter=e.target.value; renderLib(); });
+  // Library
+  document.getElementById('lib-filter').addEventListener('input',e=>{S.libFilter=e.target.value;renderLib()});
   document.getElementById('lib-sort').addEventListener('click',e=>{
-    const b=e.target.closest('.sbtn'); if(!b) return;
+    const b=e.target.closest('.sbtn');if(!b)return;
     document.querySelectorAll('#lib-sort .sbtn').forEach(x=>x.classList.toggle('on',x===b));
-    S.libSort=b.dataset.sort; renderLib();
+    S.libSort=b.dataset.sort;renderLib();
   });
-  document.getElementById('del-sel-btn').addEventListener('click', deleteSel);
-  document.getElementById('lib-refresh').addEventListener('click', loadLibrary);
-  document.getElementById('lib-prev').addEventListener('click',()=>{ if(S.libPage>1){S.libPage--;loadLibrary();} });
-  document.getElementById('lib-next').addEventListener('click',()=>{ S.libPage++;loadLibrary(); });
+  document.getElementById('del-sel-btn').addEventListener('click',deleteSel);
+  document.getElementById('lib-refresh').addEventListener('click',loadLibrary);
+  document.getElementById('lib-prev').addEventListener('click',()=>{if(S.libPage>1){S.libPage--;loadLibrary()}});
+  document.getElementById('lib-next').addEventListener('click',()=>{S.libPage++;loadLibrary()});
 
   // Search
   document.getElementById('search-btn').addEventListener('click',()=>doSearch(document.getElementById('search-inp').value));
-  document.getElementById('search-inp').addEventListener('keydown',e=>{ if(e.key==='Enter') document.getElementById('search-btn').click(); });
+  document.getElementById('search-inp').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('search-btn').click()});
 
-  // Genre tab delegation
+  // Genre tabs
   document.addEventListener('click',e=>{
-    const b=e.target.closest('.gtab'); if(!b) return;
-    loadBrowse(b.dataset.t, b.dataset.g);
+    const b=e.target.closest('.gtab');if(!b)return;
+    loadBrowse(b.dataset.t,b.dataset.g);
   });
 
-  // Torrent sort
-  document.getElementById('tr-sort').addEventListener('click',e=>{
-    const b=e.target.closest('.sbtn'); if(!b) return;
-    document.querySelectorAll('#tr-sort .sbtn').forEach(x=>x.classList.toggle('on',x===b));
-    S.trSort=b.dataset.sort; renderTorrents();
+  // Detail: back button
+  document.getElementById('det-back-btn').addEventListener('click',goHome);
+
+  // Detail: filter
+  document.getElementById('det-filter').addEventListener('input',e=>{S.detFilter=e.target.value;renderDetailGrid()});
+  document.getElementById('det-reset-btn').addEventListener('click',()=>{
+    S.detFilter='';S.detActiveChips=new Set();
+    document.getElementById('det-filter').value='';
+    document.querySelectorAll('.qchip').forEach(c=>c.classList.remove('on','on-green','on-purple','on-blue'));
+    renderDetailGrid();
   });
-  document.getElementById('tr-more-btn').addEventListener('click',()=>{ S.trAll=true; renderTorrents(); });
 
-  // Modal
-  document.getElementById('modal-close').addEventListener('click', closeModal);
-  document.getElementById('modal-bg').addEventListener('click',e=>{ if(e.target===document.getElementById('modal-bg')) closeModal(); });
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+  // Detail: quick chip clicks
+  document.getElementById('det-chips').addEventListener('click',e=>{
+    const b=e.target.closest('.qchip');if(!b)return;
+    const chip=b.dataset.chip;
+    if(S.detActiveChips.has(chip)){
+      S.detActiveChips.delete(chip);
+      b.className='qchip';
+    }else{
+      S.detActiveChips.add(chip);
+      const styleMap={Complete:'on-green',Incomplete:'on-purple',Single:'on-blue',Extras:'on',
+        '4K':'on','1080p':'on','720p':'on','REMUX':'on'};
+      b.className='qchip '+(styleMap[chip]||'on');
+    }
+    renderDetailGrid();
+  });
 
-  // Magnet
-  document.getElementById('mag-add-btn').addEventListener('click', addMagnet);
-  document.getElementById('mag-inp').addEventListener('keydown',e=>{ if(e.key==='Enter') addMagnet(); });
+  // Detail: magnet add
+  document.getElementById('det-mag-btn').addEventListener('click',()=>addMagnetDirect(document.getElementById('det-mag-inp').value));
+  document.getElementById('det-mag-inp').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('det-mag-btn').click()});
 
-  // ── STARTUP ────────────────────────────────────────────────────────
+  // ── STARTUP ──
   if(S.at){
     rGet('/user')
-      .then(u=>{ S.user=u; showApp(u); loadLibrary(); })
+      .then(u=>{S.user=u;showApp(u);loadLibrary()})
       .catch(()=>{
         if(S.rt&&S.cid){
           refreshToken().then(ok=>{
-            if(ok) rGet('/user').then(u=>{ S.user=u; showApp(u); loadLibrary(); }).catch(logout);
+            if(ok)rGet('/user').then(u=>{S.user=u;showApp(u);loadLibrary()}).catch(logout);
             else clearAuth();
           });
-        } else clearAuth();
+        }else clearAuth();
       });
   }
 });
