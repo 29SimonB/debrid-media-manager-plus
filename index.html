@@ -776,18 +776,90 @@ async function openModal(encoded){
       }).catch(()=>{});
   }
 
-  // Fetch torrents
+  // Fetch torrents from multiple sources in parallel
+  document.getElementById('tr-list').innerHTML='<div class="spinner"></div>';
   if(imdbId){
-    try{
-      const res=await fetch(`https://debridmediamanager.com/api/torrents/imdb?imdbId=${imdbId}&filter=all`);
-      const d=await res.json();
-      S.trTorrents=Array.isArray(d)?d:(d.torrents||d.data||[]);
-    }catch{}
+    const type = (item.type==='series')?'series':'movie';
+    const allTorrents = [];
+    const seen = new Set();
+
+    function parseTorrentioStreams(streams, src){
+      src = src||'Torrentio';
+      return (streams||[]).flatMap(s=>{
+        const hash = ((s.infoHash || (s.behaviorHints&&s.behaviorHints.infoHash) || '')).toLowerCase();
+        if(!hash) return [];
+        const combined = [(s.name||''),(s.title||''),(s.description||'')].join('\n');
+        const lines = combined.split('\n').filter(function(l){return l.trim()});
+        var filename = '';
+        for(var i=0;i<lines.length;i++){
+          var l=lines[i].trim();
+          if(!/^[\u{1F465}\u{1F4BE}\u2699\uFE0F\U0001F512]/.test(l) && l.length > filename.length) filename=l;
+        }
+        filename = filename.replace(/^\[.*?\]\s*/,'').trim()||hash;
+        let size=0;
+        const gbm=combined.match(/([\d.]+)\s*GB/i), mbm=combined.match(/([\d.]+)\s*MB/i);
+        if(gbm) size=parseFloat(gbm[1])*1e9;
+        else if(mbm) size=parseFloat(mbm[1])*1e6;
+        const seedm=combined.match(/\u{1F465}\s*(\d+)/u);
+        const seeders=seedm?parseInt(seedm[1]):null;
+        return [{hash:hash, filename:filename, size:size, seeders:seeders, source:src}];
+      });
+    }
+
+    function addTorrents(list){
+      for(const t of list){
+        if(!t.hash||seen.has(t.hash)) continue;
+        seen.add(t.hash);
+        allTorrents.push(t);
+      }
+    }
+
+    // Source 1: Torrentio (CORS-enabled Stremio addon)
+    const torrentioFetch = (async()=>{
+      try{
+        const url = type==='movie'
+          ? `https://torrentio.strem.fun/sort=qualitysize/stream/movie/${imdbId}.json`
+          : `https://torrentio.strem.fun/sort=qualitysize/stream/series/${imdbId}:1:1.json`;
+        const d = await fetch(url).then(r=>r.json());
+        addTorrents(parseTorrentioStreams(d.streams,'Torrentio'));
+      }catch(e){ console.warn('Torrentio failed:',e.message); }
+    })();
+
+    // Source 2: MediaFusion (also CORS-enabled)
+    const mediaFusionFetch = (async()=>{
+      try{
+        const url = type==='movie'
+          ? `https://mediafusion.elfhosted.com/stream/movie/${imdbId}.json`
+          : `https://mediafusion.elfhosted.com/stream/series/${imdbId}:1:1.json`;
+        const d = await fetch(url).then(r=>r.json());
+        addTorrents(parseTorrentioStreams(d.streams,'MediaFusion'));
+      }catch(e){ console.warn('MediaFusion failed:',e.message); }
+    })();
+
+    // Source 3: Stremio's own stream addon (Cinemeta-linked)
+    const stremioFetch = (async()=>{
+      try{
+        const url = type==='movie'
+          ? `https://stremio-jackett.elfhosted.com/stream/movie/${imdbId}.json`
+          : `https://stremio-jackett.elfhosted.com/stream/series/${imdbId}:1:1.json`;
+        const d = await fetch(url).then(r=>r.json());
+        addTorrents(parseTorrentioStreams(d.streams,'Jackett'));
+      }catch(e){ console.warn('stremio-jackett failed:',e.message); }
+    })();
+
+    // Show results as each source comes in
+    await torrentioFetch;
+    S.trTorrents = [...allTorrents];
+    renderTorrents();
+
+    // Then add results from remaining sources
+    await Promise.allSettled([mediaFusionFetch, stremioFetch]);
+    S.trTorrents = [...allTorrents];
   }
 
-  // Instant cache check
+  // Instant cache check against Real-Debrid
   if(S.trTorrents.length){
-    const hashes=S.trTorrents.slice(0,80).map(t=>t.hash).filter(Boolean);
+    const hashes=S.trTorrents.slice(0,100).map(t=>t.hash).filter(Boolean);
     if(hashes.length){
       try{
         const rd=await rGet('/torrents/instantAvailability/'+hashes.join('/'));
@@ -808,7 +880,7 @@ function renderTorrents(){
   });
   document.getElementById('tr-count').textContent=sorted.length+' results';
   if(!sorted.length){
-    document.getElementById('tr-list').innerHTML='<div class="empty" style="padding:20px 0"><div class="empty-i">🔍</div><div>No torrents found.</div></div>';
+    document.getElementById('tr-list').innerHTML='<div class="empty" style="padding:20px 0"><div class="empty-i">🔍</div><div>No torrents found from Torrentio or MediaFusion.<br><span style="font-size:11px">Try adding a magnet link directly below.</span></div></div>';
     return;
   }
   const show=S.trAll?sorted:sorted.slice(0,20);
@@ -822,6 +894,7 @@ function renderTorrents(){
         <span>${fmtSz(t.size||t.bytes)}</span>
         ${t.seeders!=null?`<span>🌱 ${t.seeders}</span>`:''}
         ${instant?'<span class="ibadge">⚡ Cached</span>':''}
+        ${t.source?`<span style="font-size:9px;color:var(--mut);border:1px solid var(--bdr);padding:1px 5px;border-radius:3px">${esc(t.source)}</span>`:''}
       </div>
       <button class="btn btn-pri btn-xs" data-hash="${esc(t.hash)}" data-name="${esc(t.filename||t.name||'')}" onclick="addToRD(this)">
         ${instant?'⚡ Add':'+ Add'}
